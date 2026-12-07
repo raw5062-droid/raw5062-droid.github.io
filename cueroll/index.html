@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <title>유튜브·쇼츠·면접 대본 분량(WPM) 계산기 &amp; 웹 텔레프롬프터 · SRT 자막 변환 - CueRoll</title>
+  <meta name="description" content="유튜브, 쇼츠, 릴스, 1분 화상 면접 대본의 예상 낭독 시간(초)을 즉시 계산하고 웹 프롬프터 미리보기 및 편집용 .SRT 자막 파일을 무료로 만들어 보세요.">
+  <link rel="canonical" href="https://raw5062-droid.github.io/cueroll/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "플로팅 프롬프터 · 자동자막 카메라 - CueRoll",
+    "applicationCategory": "VideoApplication",
+    "operatingSystem": "Android, Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "Fortune Atelier" },
+    "url": "https://raw5062-droid.github.io/cueroll/",
+    "installUrl": "https://play.google.com/store/apps/details?id=com.fortuneatelier.cueroll",
+    "privacyPolicy": "https://raw5062-droid.github.io/privacy/cueroll/"
+  }
+  </script>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --line:rgba(148,163,184,.24); --text:#f8fafc; --muted:#94a3b8; --mint:#2dd4bf; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Segoe UI",sans-serif; background:radial-gradient(circle at top right,#134e4a 0,transparent 38rem),var(--bg); color:var(--text); line-height:1.65; word-break:keep-all; }
+    header, main { width:min(1020px,calc(100% - 32px)); margin:0 auto; }
+    header { padding:20px 0 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    header a { color:var(--mint); text-decoration:none; font-weight:800; }
+    nav { display:flex; gap:14px; flex-wrap:wrap; font-size:14px; }
+    nav a { color:var(--muted); }
+    main { padding:26px 0 64px; display:grid; gap:22px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:clamp(22px,4vw,34px); box-shadow:0 18px 44px rgba(0,0,0,.3); }
+    .pill { display:inline-flex; padding:6px 14px; border-radius:999px; background:rgba(45,212,191,.16); color:var(--mint); font-size:13px; font-weight:800; }
+    h1 { margin:10px 0; font-size:clamp(28px,5vw,44px); line-height:1.15; }
+    textarea { width:100%; min-height:170px; border-radius:16px; border:1.5px solid var(--line); background:#0b1120; color:var(--text); padding:16px; font-size:16px; line-height:1.6; resize:vertical; }
+    .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:16px 0; }
+    .stat { background:#0b1120; border:1px solid var(--line); border-radius:14px; padding:14px; }
+    .stat small { display:block; color:var(--muted); font-size:13px; }
+    .stat strong { display:block; font-size:22px; color:var(--mint); margin-top:4px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:11px 22px; border-radius:999px; text-decoration:none; font-weight:900; border:1px solid var(--line); background:rgba(255,255,255,.06); color:var(--text); cursor:pointer; }
+    .btn.primary { background:linear-gradient(135deg,#0d9488,#2dd4bf); color:#042f2e; border-color:transparent; }
+    .cta-banner { background:linear-gradient(135deg,#115e59,#0f766e); border-radius:18px; padding:22px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-top:14px; }
+    footer { text-align:center; color:var(--muted); font-size:14px; padding-bottom:32px; }
+    @media(max-width:760px){ .stats{grid-template-columns:1fr;} .btn{width:100%;} }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">← Fortune Atelier 도구 허브</a>
+    <nav>
+      <a href="https://play.google.com/store/apps/details?id=com.fortuneatelier.cueroll">Google Play 앱 설치</a>
+      <a href="/privacy/cueroll/">개인정보처리방침</a>
+      <a href="/app-ads.txt">app-ads.txt</a>
+    </nav>
+  </header>
+  <main>
+    <section class="card">
+      <span class="pill">크리에이터 · 비대면 면접 무료 대본 스튜디오</span>
+      <h1>대본 예상 시간(60초 쇼츠) 계산기 &amp; .SRT 자막 생성기</h1>
+      <p style="color:var(--muted); margin:0 0 14px;">릴스·쇼츠·유튜브·1분 면접 대본을 붙여넣으면 한국어/영어 말하기 속도 기준 예상 시간과 편집용 .SRT 자막 파일을 즉시 만들어 드립니다.</p>
+      <textarea id="scriptBox">안녕하세요! 카메라 앞에만 서면 외웠던 대사가 하얗게 지워져서 열 번씩 다시 찍으신 적 있으시죠?
+오늘은 스마트폰 기본 카메라나 인스타, 줌 화면 위에 대본을 바로 띄우고 내 목소리 속도에 맞춰 스크롤하는 원테이크 촬영 비법을 소개합니다.</textarea>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><small>표준 속도 낭독 시간</small><strong id="timeNormal">0초</strong></div>
+        <div class="stat"><small>쇼츠(60초) 적합도</small><strong id="shortsFit">적합</strong></div>
+        <div class="stat"><small>공백 제외 글자수 / 단어수</small><strong id="charCount">0자</strong></div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn" onclick="downloadSrt()">무료 .SRT 자막 파일 다운로드</button>
+        <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.fortuneatelier.cueroll">스마트폰 카메라 위 플로팅 프롬프터 앱 받기 →</a>
+      </div>
+      <div class="cta-banner">
+        <div>
+          <strong style="font-size:18px;">스마트폰 기본 카메라·인스타·줌 화면 위에 이 대본을 띄우고 싶다면?</strong>
+          <p style="margin:4px 0 0; opacity:.9; font-size:14px;">CueRoll Android 앱에서 렌즈 바로 아래 플로팅 오버레이, 온디바이스 음성 인식 자동 스크롤, 1080p 녹화 직후 원탭 SRT 자막 추출을 바로 써보세요.</p>
+        </div>
+        <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.fortuneatelier.cueroll">Google Play 무료 설치</a>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 Fortune Atelier · Package: com.fortuneatelier.cueroll · <a href="/privacy/cueroll/" style="color:var(--mint);">Privacy Policy</a> · <a href="/app-ads.txt" style="color:var(--mint);">app-ads.txt</a></footer>
+  <script>
+    const box = document.getElementById("scriptBox");
+    function analyze() {
+      const txt = box.value.trim();
+      const clean = txt.replace(/\s+/g, "");
+      const words = txt ? txt.split(/\s+/).length : 0;
+      const cjkChars = (clean.match(/[\u3131-\uD79D\u3040-\u30FF\u4E00-\u9FAF]/g) || []).length;
+      const isCjk = cjkChars > clean.length * 0.25;
+      const secs = isCjk ? Math.round((clean.length / 300) * 60) : Math.round((words / 145) * 60);
+      const m = Math.floor(secs / 60), s = secs % 60;
+      document.getElementById("timeNormal").textContent = m > 0 ? `${m}분 ${s}초 (${secs}초)` : `${secs}초`;
+      document.getElementById("shortsFit").textContent = secs <= 60 ? "✅ 60초 쇼츠 안정권" : `⚠️ +${secs - 60}초 초과`;
+      document.getElementById("charCount").textContent = `${clean.length}자 / ${words}단어`;
+      return { txt, secs: Math.max(3, secs) };
+    }
+    function fmtSrtTime(sec) {
+      const ms = Math.round((sec % 1) * 1000);
+      const total = Math.floor(sec);
+      const h = String(Math.floor(total / 3600)).padStart(2, "0");
+      const m = String(Math.floor((total % 3600) / 60)).padStart(2, "0");
+      const s = String(total % 60).padStart(2, "0");
+      return `${h}:${m}:${s},${String(ms).padStart(3, "0")}`;
+    }
+    function downloadSrt() {
+      const { txt, secs } = analyze();
+      if (!txt) return;
+      const parts = txt.split(/(?<=[.!?。\n])\s+/).map(s => s.trim()).filter(Boolean);
+      const totalLen = parts.reduce((a, b) => a + b.length, 0) || 1;
+      let cur = 0, srt = "";
+      parts.forEach((line, i) => {
+        const dur = Math.max(1.2, (line.length / totalLen) * secs);
+        const end = Math.min(secs, cur + dur);
+        srt += `${i + 1}\n${fmtSrtTime(cur)} --> ${fmtSrtTime(end)}\n${line}\n\n`;
+        cur = end;
+      });
+      const blob = new Blob([srt], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "cueroll_subtitles.srt";
+      a.click();
+    }
+    box.addEventListener("input", analyze);
+    analyze();
+  </script>
+</body>
+</html>
