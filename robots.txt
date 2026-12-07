@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://raw5062-droid.github.io/sitemap.xml
