@@ -1,38 +1,240 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UploadReady</title>
-  <meta name="description" content="UploadReady helps prepare photos and PDFs at submit-ready sizes and formats.">
+  <meta name="robots" content="index,follow">
+  <title>여권·증명·이력서 사진 규격 무료 검사기 &amp; 용량 줄이기 - UploadReady</title>
+  <meta name="description" content="여권사진(413x531), 미국비자 DS-160(600x600), 이력서(100KB), 토익·큐넷 사진 픽셀·비율·용량(KB) 합격 여부를 브라우저에서 서버 업로드 없이 1초 만에 무료 진단하세요. 편의점 4x6 8매 인화지 PDF 지원.">
+  <link rel="canonical" href="https://raw5062-droid.github.io/uploadready/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "여권·증명사진 규격·용량줄이기 - UploadReady",
+    "alternateName": "Passport & Photo Resizer PDF - UploadReady",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Android, Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "Fortune Atelier" },
+    "url": "https://raw5062-droid.github.io/uploadready/",
+    "installUrl": "https://play.google.com/store/apps/details?id=com.uploadready.app"
+  }
+  </script>
   <style>
-    :root{--bg:#f6f8fb;--card:#fff;--text:#102033;--muted:#5c6f84;--line:#d7e1ec;--brand:#0b63ce;--brand2:#1d9bf0}*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:linear-gradient(180deg,#fff,#f6f8fb);color:var(--text);line-height:1.65}main{max-width:1040px;margin:0 auto;padding:44px 20px 64px}.hero{display:grid;gap:22px;padding:34px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 18px 44px rgba(16,32,51,.08)}.badge{display:inline-flex;width:max-content;padding:6px 12px;border-radius:999px;background:#eaf4ff;color:#084d9b;font-weight:800}h1{margin:0;font-size:clamp(38px,7vw,68px);line-height:1.04}.lead{max-width:760px;margin:0;color:#30465d;font-size:20px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}.card{padding:20px;border:1px solid var(--line);border-radius:14px;background:#fff}.card strong{display:block;margin-bottom:6px;color:#084d9b}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:900;border:1px solid var(--line);color:#084d9b;background:#fff}.button.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-color:transparent}.note{margin-top:22px;color:var(--muted)}footer{margin-top:30px;color:var(--muted);text-align:center;font-size:14px}@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding:24px}.button{width:100%}}
+    :root {
+      --bg: #f4f7fc; --card: #ffffff; --text: #0f172a; --muted: #475569;
+      --line: #dbe3ef; --brand: #1d4ed8; --brand-dark: #1e3a8a; --soft: #eff6ff;
+      --pass: #15803d; --pass-bg: #f0fdf4; --fail: #b91c1c; --fail-bg: #fef2f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top right, #dbeafe 0, transparent 36rem), var(--bg);
+      color: var(--text); line-height: 1.65; word-break: keep-all;
+    }
+    header {
+      width: min(1040px, calc(100% - 32px)); margin: 0 auto; padding: 20px 0 0;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .brand { font-weight: 900; font-size: 20px; color: var(--brand-dark); text-decoration: none; }
+    nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 700; }
+    nav a:hover { color: var(--brand); }
+    main { width: min(1040px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 64px; display: grid; gap: 24px; }
+    .hero, .tool-card, .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, .06);
+    }
+    .hero { padding: clamp(24px, 4vw, 40px); display: grid; gap: 16px; }
+    .badge {
+      display: inline-flex; width: max-content; padding: 6px 14px; border-radius: 999px;
+      background: var(--soft); color: var(--brand); font-weight: 800; font-size: 13px;
+    }
+    h1 { margin: 0; font-size: clamp(28px, 5vw, 46px); line-height: 1.15; letter-spacing: -0.5px; }
+    .lead { margin: 0; color: var(--muted); font-size: 17px; max-width: 800px; }
+    .tool-card { padding: clamp(22px, 4vw, 34px); display: grid; gap: 18px; border: 2px solid #93c5fd; }
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    label { font-weight: 800; font-size: 14px; display: block; margin-bottom: 6px; }
+    select, input[type="file"] {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--line);
+      font-size: 15px; background: #f8fafc; font-weight: 600;
+    }
+    .drop-zone {
+      border: 2px dashed #60a5fa; border-radius: 16px; padding: 22px; text-align: center;
+      background: #f8fbff; cursor: pointer;
+    }
+    .result-box {
+      display: none; border-radius: 16px; padding: 20px; border: 1.5px solid var(--line); background: #f8fafc; gap: 14px;
+    }
+    .result-box.visible { display: grid; }
+    .check-list { display: grid; gap: 8px; }
+    .check-row {
+      display: flex; justify-content: space-between; align-items: center; padding: 10px 14px;
+      border-radius: 10px; font-weight: 700; font-size: 14px; gap: 10px; flex-wrap: wrap;
+    }
+    .check-row.pass { background: var(--pass-bg); color: var(--pass); }
+    .check-row.fail { background: var(--fail-bg); color: var(--fail); }
+    .cta-banner {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; border-radius: 16px;
+      padding: 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .cta-banner p { margin: 4px 0 0; opacity: 0.9; font-size: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 46px;
+      padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 900;
+      border: 1px solid var(--line); background: #fff; color: var(--brand-dark); cursor: pointer;
+    }
+    .btn.primary { background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #fff; border-color: transparent; }
+    .btn.gold { background: #fbbf24; color: #0f172a; border-color: transparent; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card { padding: 22px; }
+    .card strong { display: block; margin-bottom: 6px; color: var(--brand-dark); font-size: 17px; }
+    footer { color: var(--muted); font-size: 14px; text-align: center; padding-bottom: 32px; }
+    @media (max-width: 760px) { .tool-grid, .grid { grid-template-columns: 1fr; } .btn { width: 100%; } }
   </style>
 </head>
 <body>
-<main>
-  <section class="hero">
-    <span class="badge">Android Utility App</span>
-    <h1>UploadReady</h1>
-    <p class="lead">Prepare photos and PDFs at submit-ready sizes and formats. UploadReady is designed for people who need clear guidance before sending files to government, hospital, finance, school, company, or application forms.</p>
-    <div class="actions">
-      <a class="button primary" href="/uploadready/privacy.html">Privacy Policy</a>
-      <a class="button" href="/uploadready/support.html">Support</a>
-      <a class="button" href="/app-ads.txt">app-ads.txt</a>
-    </div>
-  </section>
+  <header>
+    <a class="brand" href="/">← Fortune Atelier 도구 허브</a>
+    <nav>
+      <a href="https://play.google.com/store/apps/details?id=com.uploadready.app">Google Play 다운로드</a>
+      <a href="/uploadready/privacy.html">Privacy Policy</a>
+      <a href="/uploadready/support.html">Support</a>
+      <a href="/uploadready/terms.html">Terms</a>
+      <a href="/app-ads.txt">app-ads.txt</a>
+    </nav>
+  </header>
 
-  <section class="grid">
-    <article class="card"><strong>Photo compression</strong>Compress images toward common target sizes such as 50KB, 100KB, 200KB, 500KB, and 1MB.</article>
-    <article class="card"><strong>Resize and crop</strong>Resize by pixel size and use common crop presets for document submission.</article>
-    <article class="card"><strong>Photo to PDF</strong>Create PDF files from selected photos with paper-size and margin options.</article>
-    <article class="card"><strong>Clear senior-friendly guidance</strong>Plain instructions help middle-aged and older users understand what to choose before exporting.</article>
-    <article class="card"><strong>Device-first privacy</strong>Basic conversion is processed on the device and selected files are not uploaded to an UploadReady server by default.</article>
-    <article class="card"><strong>Ad-supported design</strong>Ads are designed not to interrupt editing. Rewarded ads provide extra exports without forcing ad clicks.</article>
-  </section>
+  <main>
+    <section class="hero">
+      <span class="badge">100% 브라우저 로컬 진단 · 서버 전송 0건</span>
+      <h1>여권·비자·이력서 사진 규격 무료 검사기</h1>
+      <p class="lead">제출 전 내 사진이 온라인 접수 규격(가로·세로 픽셀, 비율, JPG 형식, 최대 KB 용량)을 통과하는지 즉시 확인하세요. 선택한 사진은 외부 서버로 절대 업로드되지 않습니다.</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.uploadready.app">Google Play에서 UploadReady 무료 설치</a>
+        <a class="btn" href="/uploadready/privacy.html">개인정보처리방침 (Privacy Policy)</a>
+      </div>
+    </section>
 
-  <p class="note">Developer: Fortune Atelier. Support: <a href="mailto:ranking.econ@gmail.com">ranking.econ@gmail.com</a></p>
-  <footer>© 2026 Fortune Atelier. This website is used for Google Play policy disclosure and app verification.</footer>
-</main>
+    <section class="tool-card" aria-label="사진 규격 무료 검사기">
+      <h2 style="margin:0; font-size:22px;">실시간 제출 규격 합격 판정기 (Free Spec Preflight)</h2>
+      <div class="tool-grid">
+        <div>
+          <label for="presetSelect">1. 제출처 규격 선택</label>
+          <select id="presetSelect">
+            <option value="krPassport">대한민국 여권·주민등록 온라인 (413×531px, 500KB 이하 JPG)</option>
+            <option value="krResume">국내 이력서·채용 포털 증명사진 (300×400px, 100KB 이하 JPG)</option>
+            <option value="exam">토익·큐넷·어학 자격시험 수험표 (354×472px, 200KB 이하 JPG)</option>
+            <option value="gov24">정부24·전자민원 서류사진 (3.5:4.5 비율, 413×531 이상, 500KB 이하)</option>
+            <option value="usVisa">미국 비자 DS-160 / ESTA (600×600~1200×1200px, 240KB 이하 JPG)</option>
+            <option value="jpResume">일본 이력서·마이넘버 (480×640px, 500KB 이하 JPG)</option>
+            <option value="under200">초경량 200KB 이하 서류 사진 (JPG)</option>
+          </select>
+        </div>
+        <div>
+          <label for="photoInput">2. 검사할 사진 파일 선택 (기기 내부에서만 분석)</label>
+          <input id="photoInput" type="file" accept="image/*">
+        </div>
+      </div>
+
+      <div id="resultBox" class="result-box" aria-live="polite">
+        <div id="summaryHeadline" style="font-size:19px; font-weight:900;"></div>
+        <div id="checkRows" class="check-list"></div>
+        <div class="cta-banner">
+          <div>
+            <strong style="font-size:17px;">규격 불합격이거나 편의점 4×6 인화지(8매)가 필요하신가요?</strong>
+            <p>UploadReady 앱에서 1탭 자동 픽셀·KB 맞춤, GPS EXIF 제거, 편의점 출력용 4×6 증명사진 8매 PDF를 무료로 완성하세요.</p>
+          </div>
+          <a class="btn gold" href="https://play.google.com/store/apps/details?id=com.uploadready.app">앱에서 1탭 자동 변환하기 →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <strong>11종 공식 규격 원클릭 맞춤</strong>
+        여권, 미국 비자 DS-160, 정부24, 이력서(100KB), 토익·큐넷 수험표 규격에 맞춰 비율 크롭·리사이즈·압축을 한 번에 처리합니다.
+      </article>
+      <article class="card">
+        <strong>편의점 4×6 인치 증명사진 8매 PDF</strong>
+        사진관 비용 15,000원 대신 스마트폰 사진 한 장으로 편의점·포토프린터용 3.5×4.5cm / 3×4cm 8매 인화 시트 PDF를 생성합니다.
+      </article>
+      <article class="card">
+        <strong>다중 서류 PDF 병합 &amp; 20장 일괄 압축</strong>
+        신분증 사본·영수증·증빙서류를 A4 단일 PDF로 합치고, GPS 위치정보(EXIF)를 자동으로 안전하게 삭제합니다.
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Fortune Atelier · Developer Contact: <a href="mailto:ranking.econ@gmail.com">ranking.econ@gmail.com</a> ·
+    <a href="/uploadready/privacy.html">Privacy Policy</a> · <a href="/app-ads.txt">app-ads.txt</a>
+  </footer>
+
+  <script>
+    const PRESETS = {
+      krPassport: { name: "대한민국 여권·주민등록", exactW: 413, exactH: 531, ratio: 413/531, maxKB: 500, jpgOnly: true },
+      krResume: { name: "국내 이력서·채용 포털", exactW: 300, exactH: 400, ratio: 0.75, maxKB: 100, jpgOnly: true },
+      exam: { name: "토익·자격시험 수험표", exactW: 354, exactH: 472, ratio: 0.75, maxKB: 200, jpgOnly: true },
+      gov24: { name: "정부24·전자민원", minW: 413, minH: 531, ratio: 35/45, maxKB: 500, jpgOnly: true },
+      usVisa: { name: "미국 비자 DS-160", minW: 600, maxW: 1200, square: true, ratio: 1, maxKB: 240, jpgOnly: true },
+      jpResume: { name: "일본 이력서·마이넘버", exactW: 480, exactH: 640, ratio: 0.75, maxKB: 500, jpgOnly: true },
+      under200: { name: "200KB 이하 일반 제출", minW: 200, minH: 200, maxKB: 200, jpgOnly: true }
+    };
+    const sel = document.getElementById("presetSelect");
+    const inp = document.getElementById("photoInput");
+    const box = document.getElementById("resultBox");
+    const rowsEl = document.getElementById("checkRows");
+    const headEl = document.getElementById("summaryHeadline");
+    let currentFile = null;
+
+    function evaluate() {
+      if (!currentFile) return;
+      const spec = PRESETS[sel.value];
+      const kb = currentFile.size / 1024;
+      const isJpg = /jpe?g$/i.test(currentFile.name) || currentFile.type === "image/jpeg";
+      const url = URL.createObjectURL(currentFile);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const w = img.naturalWidth, h = img.naturalHeight;
+        const checks = [];
+        const fmtOk = !spec.jpgOnly || isJpg;
+        checks.push({ label: "파일 형식 (JPG 권장)", detail: currentFile.type || currentFile.name, ok: fmtOk });
+        const sizeOk = kb <= spec.maxKB;
+        checks.push({ label: `파일 용량 (${spec.maxKB}KB 이하)`, detail: `${kb.toFixed(1)} KB`, ok: sizeOk });
+        let dimOk = true, dimTarget = "";
+        if (spec.exactW) {
+          dimOk = Math.abs(w - spec.exactW) <= 2 && Math.abs(h - spec.exactH) <= 2;
+          dimTarget = `현재 ${w}×${h}px / 기준 ${spec.exactW}×${spec.exactH}px`;
+        } else if (spec.square) {
+          dimOk = w === h && w >= spec.minW && w <= spec.maxW;
+          dimTarget = `현재 ${w}×${h}px / 기준 ${spec.minW}~${spec.maxW}px 정사각형`;
+        } else {
+          dimOk = w >= (spec.minW || 1) && h >= (spec.minH || 1);
+          dimTarget = `현재 ${w}×${h}px / 최소 ${spec.minW}×${spec.minH}px`;
+        }
+        checks.push({ label: "가로×세로 픽셀 규격", detail: dimTarget, ok: dimOk });
+        if (spec.ratio) {
+          const r = w / h;
+          const rOk = Math.abs(r - spec.ratio) <= 0.025;
+          checks.push({ label: "가로:세로 비율", detail: `현재 ${r.toFixed(3)} / 기준 ${spec.ratio.toFixed(3)}`, ok: rOk });
+        }
+        const allOk = checks.every(c => c.ok);
+        headEl.textContent = allOk
+          ? `✅ [${spec.name}] 모든 온라인 제출 기준을 통과했습니다!`
+          : `⚠️ [${spec.name}] 기준 미달 항목이 발견되었습니다 — UploadReady 앱에서 1탭 변환 가능`;
+        headEl.style.color = allOk ? "#15803d" : "#b91c1c";
+        rowsEl.innerHTML = checks.map(c =>
+          `<div class="check-row ${c.ok ? 'pass' : 'fail'}"><span>${c.ok ? '✓ 합격' : '✕ 조정 필요'} · ${c.label}</span><span>${c.detail}</span></div>`
+        ).join("");
+        box.classList.add("visible");
+      };
+      img.src = url;
+    }
+    inp.addEventListener("change", e => { currentFile = e.target.files[0] || null; evaluate(); });
+    sel.addEventListener("change", evaluate);
+  </script>
 </body>
 </html>
