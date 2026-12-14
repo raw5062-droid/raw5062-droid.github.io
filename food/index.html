@@ -3,8 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>살까말까일기 | 쿠팡 먹거리·간식 모음</title>
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="에프 6분 붕어빵·무가당 1.8L 요거트·5분 툼바 상황별 핵심 비교표">
+  <link rel="canonical" href="https://raw5062-droid.github.io/food/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="살까말까일기 | 겨울 밤 간식·자취 먹거리 고르는 기준 &amp; 상황별 비교">
+  <meta property="og:description" content="에프 6분 붕어빵·무가당 1.8L 요거트·5분 툼바 상황별 핵심 비교표">
+  <meta property="og:url" content="https://raw5062-droid.github.io/food/">
+  <meta property="og:image" content="https://raw5062-droid.github.io/food/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="살까말까일기 | 겨울 밤 간식·자취 먹거리 고르는 기준 &amp; 상황별 비교">
+  <meta name="twitter:description" content="에프 6분 붕어빵·무가당 1.8L 요거트·5분 툼바 상황별 핵심 비교표">
+  <meta name="twitter:image" content="https://raw5062-droid.github.io/food/og.png">
+  <title>살까말까일기 | 겨울 밤 간식·자취 먹거리 고르는 기준 &amp; 상황별 비교</title>
   <style>
     :root { --accent: #dc2626; --accent-soft: #fee2e2; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; }
     * { box-sizing: border-box; }
@@ -12,10 +25,26 @@
     .wrap { max-width: 560px; margin: 0 auto; padding: 18px 14px 42px; }
     .hero { background: var(--card); border-radius: 18px; padding: 20px 18px; box-shadow: 0 2px 12px rgba(15,23,42,.06); border: 1px solid #e2e8f0; }
     .handle { display: inline-block; font-size: 13px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; text-decoration: none; }
-    h1 { font-size: 21px; margin: 10px 0 6px; letter-spacing: -0.02em; }
-    .sub { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
-    .notice { font-size: 12px; color: #334155; background: #f1f5f9; border-radius: 10px; padding: 9px 12px; }
-    .search-box { margin: 14px 0; position: sticky; top: 8px; z-index: 10; }
+    h1 { font-size: 21px; margin: 10px 0 6px; letter-spacing: -0.02em; word-break: keep-all; }
+    .sub { font-size: 14px; color: var(--muted); margin: 0 0 12px; word-break: keep-all; }
+    .notice { font-size: 12px; font-weight: 700; color: #1e293b; background: #f1f5f9; border-left: 4px solid var(--accent); border-radius: 8px; padding: 9px 12px; }
+    .guide-box { margin-top: 14px; background: var(--card); border-radius: 16px; padding: 16px; border: 1px solid #e2e8f0; box-shadow: 0 1px 6px rgba(15,23,42,.04); }
+    .sec-title { font-size: 16px; font-weight: 800; margin: 0 0 10px; color: var(--text); letter-spacing: -0.01em; }
+    .criteria { margin: 0; padding-left: 16px; font-size: 13.5px; color: #334155; display: flex; flex-direction: column; gap: 6px; word-break: keep-all; }
+    .criteria li { list-style: none; margin-left: -16px; }
+    .cmp-box { margin-top: 12px; background: var(--card); border-radius: 16px; padding: 16px; border: 1px solid #e2e8f0; box-shadow: 0 1px 6px rgba(15,23,42,.04); }
+    .cmp-list { display: flex; flex-direction: column; gap: 10px; }
+    .cmp-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; }
+    .cmp-info { min-width: 0; flex: 1; }
+    .cmp-sit { display: inline-block; font-size: 11px; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; margin-bottom: 4px; }
+    .cmp-name { display: block; font-size: 14px; font-weight: 800; color: var(--text); word-break: keep-all; }
+    .cmp-point { margin: 3px 0 0; font-size: 12px; color: var(--muted); word-break: keep-all; }
+    .cmp-btn { flex-shrink: 0; background: #0f172a; color: #ffffff; text-decoration: none; font-size: 12.5px; font-weight: 800; padding: 9px 12px; border-radius: 10px; white-space: nowrap; }
+    .cmp-btn:active { opacity: .85; }
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 8px; }
+    .pill { border: 1px solid #cbd5e1; background: #ffffff; color: #334155; font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+    .pill.pill-active { background: var(--text); color: #ffffff; border-color: var(--text); }
+    .search-box { margin: 8px 0 14px; position: sticky; top: 8px; z-index: 10; }
     .search-box input { width: 100%; padding: 13px 15px; font-size: 15px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #ffffff; box-shadow: 0 4px 14px rgba(15,23,42,.06); outline: none; }
     .search-box input:focus { border-color: var(--accent); }
     .list { display: flex; flex-direction: column; gap: 12px; }
@@ -37,13 +66,22 @@
   <main class="wrap">
     <section class="hero">
       <a class="handle" href="https://www.instagram.com/salkka_malkka_diary/" target="_blank" rel="noopener noreferrer">@salkka_malkka_diary</a>
-      <h1>살까말까일기 · 쿠팡 먹거리 모음</h1>
-      <p class="sub">릴스·스레드에서 소개한 가성비 간식과 간편식 링크를 한곳에 모았습니다.</p>
+      <h1>겨울 간식·자취 먹거리 고르는 기준 &amp; 상황별 비교</h1>
+      <p class="sub">지금 상황에 맞는 조리 시간·보관성·조합 기준으로 바로 먹을 먹거리만 추렸습니다.</p>
       <div class="notice">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
     </section>
 
+    <section class="guide-box">
+      <h2 class="sec-title">실패 없는 자취·겨울 먹거리 고르는 기준 3가지</h2>
+      <ul class="criteria"><li>① 에어프라이어·전자레인지로 5~7분 안에 바로 완성되는지 조리 동선을 먼저 보세요.</li><li>② 소포장 단품보다 냉동·냉장 소분 보관이 쉬운 대용량·멀티팩이 가성비가 좋습니다.</li><li>③ 원재료 자체의 맛(무가당·겉바속촉)이 살아있어야 여러 토핑·사리 조합에 안 물립니다.</li></ul>
+    </section>
+
+    <section class="cmp-box"><h2 class="sec-title">내 상황별 핵심 비교표</h2><div class="cmp-list"><div class="cmp-row"><div class="cmp-info"><span class="cmp-sit">겨울 밤 겉바속촉 붕세권 야식</span><strong class="cmp-name">비비고 슈크림 붕어빵</strong><p class="cmp-point">에어프라이어 180도 6분 · 냉동 쟁여템</p></div><a class="cmp-btn" href="https://link.coupang.com/a/iH7dJiUVMG" target="_blank" rel="noopener noreferrer sponsored">쿠팡 확인 →</a></div><div class="cmp-row"><div class="cmp-info"><span class="cmp-sit">아침 식단·가성비 무가당 대용량</span><strong class="cmp-name">서울우유 플레인 요거트 당무첨가 1.8L</strong><p class="cmp-point">당무첨가 1.8L · 과일/그래놀라 꿀조합</p></div><a class="cmp-btn" href="https://link.coupang.com/a/jmJ1PLV0Ka" target="_blank" rel="noopener noreferrer sponsored">쿠팡 확인 →</a></div><div class="cmp-row"><div class="cmp-info"><span class="cmp-sit">5분 컷 꾸덕·매콤 야식 라면</span><strong class="cmp-name">신라면 툼바 137g</strong><p class="cmp-point">물 적게 졸이면 파스타급 꾸덕함</p></div><a class="cmp-btn" href="https://link.coupang.com/a/jmJCYJ1tO8" target="_blank" rel="noopener noreferrer sponsored">쿠팡 확인 →</a></div></div></section>
+
+    <div class="pills" id="pills"><button type="button" class="pill pill-active" data-terms="">전체</button><button type="button" class="pill" data-terms="붕어빵 만두 신라면 옹심이">에프·야식</button><button type="button" class="pill" data-terms="요거트 스프 스위트콘 연어">아침·간단식</button><button type="button" class="pill" data-terms="캐슈넛 맛밤 반건시">간식·견과</button></div>
+
     <div class="search-box">
-      <input id="q" type="search" placeholder="찾으시는 상품 키워드 검색 (예: 쓰레기통, 캐슈넛)" autocomplete="off">
+      <input id="q" type="search" placeholder="찾으시는 상품 키워드 검색 (예: 문풍지, 붕어빵)" autocomplete="off">
     </div>
 
     <section class="list" id="cards">
@@ -52,19 +90,32 @@
 
     <footer class="foot">
       <p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-      <p>최근 업데이트: 2026-12-14 08:35 KST · 총 12개 검증 상품</p>
+      <p>최근 업데이트: 2026-12-14 13:23 KST · 총 12개 검증 상품</p>
     </footer>
   </main>
   <script>
     (function() {
       var input = document.getElementById('q');
       var cards = document.querySelectorAll('#cards .card');
-      if (!input) return;
-      input.addEventListener('input', function() {
-        var term = (input.value || '').trim().toLowerCase();
+      var pills = document.querySelectorAll('#pills .pill');
+      var activeTerms = [];
+      function applyFilter() {
+        var term = (input && input.value ? input.value : '').trim().toLowerCase();
         cards.forEach(function(el) {
           var hay = el.getAttribute('data-search') || '';
-          el.style.display = !term || hay.indexOf(term) !== -1 ? '' : 'none';
+          var matchSearch = !term || hay.indexOf(term) !== -1;
+          var matchPill = !activeTerms.length || activeTerms.some(function(t) { return hay.indexOf(t) !== -1; });
+          el.style.display = (matchSearch && matchPill) ? '' : 'none';
+        });
+      }
+      if (input) input.addEventListener('input', applyFilter);
+      pills.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          pills.forEach(function(b) { b.classList.remove('pill-active'); });
+          btn.classList.add('pill-active');
+          var raw = (btn.getAttribute('data-terms') || '').trim();
+          activeTerms = raw ? raw.split(/\s+/) : [];
+          applyFilter();
         });
       });
     })();
