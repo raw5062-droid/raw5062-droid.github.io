@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <title>편의점·다이소 4×6 인화지 증명사진 8장 만들기 · 얼굴 안 잘리는 팁 - UploadReady</title>
+  <meta name="description" content="사진관 2만 원 대신 집에서 찍은 여권·반명함 사진을 4×6 인치 8매 인화 시트(JPG·PDF)로 만들어 편의점·다이소에서 1,000원대에 뽑는 방법과 키오스크 확대 실수 예방법을 확인하세요.">
+  <link rel="canonical" href="https://raw5062-droid.github.io/uploadready/convenience-4x6/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "UploadReady - 4x6 증명사진 인화 시트 생성",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Android, Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "url": "https://raw5062-droid.github.io/uploadready/convenience-4x6/",
+    "installUrl": "https://play.google.com/store/apps/details?id=com.uploadready.app&referrer=utm_source%3Dweb_seo%26utm_medium%3Dlongtail%26utm_campaign%3Dconvenience_4x6"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "4×6 인화지 한 장에 증명사진이 몇 장까지 들어가나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "4×6 인치(약 10.16×15.24cm) 표준 인화지에는 여권 규격(3.5×4.5cm)이나 이력서 반명함(3×4cm) 사진을 여백을 두고 최대 8장(2열×4행 또는 4열×2행) 깔끔하게 배치할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "편의점 무인 인화기에서 뽑았는데 사진이 커져서 잘리는 이유는 무엇인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "인화기 기본 옵션인 '화면 채우기(테두리 없음)'가 이미지를 5~8% 확대하기 때문입니다. 출력 전 '원본 비율(실제 크기)'을 선택하거나 바깥 재단 여백이 포함된 300DPI 4×6 시트 이미지를 사용해야 합니다."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#f4f7fc; --card:#fff; --text:#0f172a; --muted:#475569; --line:#dbe3ef; --brand:#1d4ed8; --brand-dark:#1e3a8a; --soft:#eff6ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Segoe UI",sans-serif; background:radial-gradient(circle at top left,#dbeafe 0,transparent 36rem),var(--bg); color:var(--text); line-height:1.65; word-break:keep-all; }
+    header, main { width:min(980px,calc(100% - 32px)); margin:0 auto; }
+    header { padding:20px 0 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .brand { font-weight:900; font-size:18px; color:var(--brand-dark); text-decoration:none; }
+    nav { display:flex; gap:14px; flex-wrap:wrap; font-size:14px; }
+    nav a { color:var(--muted); text-decoration:none; font-weight:700; }
+    main { padding:26px 0 64px; display:grid; gap:20px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:clamp(22px,4vw,34px); box-shadow:0 16px 40px rgba(30,58,138,.06); }
+    .badge { display:inline-flex; padding:6px 14px; border-radius:999px; background:var(--soft); color:var(--brand-dark); font-size:13px; font-weight:800; }
+    h1 { margin:10px 0; font-size:clamp(26px,4.6vw,40px); line-height:1.18; }
+    .calc-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:16px; }
+    .stat { background:#f8fafc; border:1px solid var(--line); border-radius:14px; padding:16px; }
+    .stat small { display:block; color:var(--muted); font-weight:700; font-size:13px; }
+    .stat strong { display:block; font-size:22px; color:var(--brand-dark); margin-top:4px; }
+    select { width:100%; max-width:420px; padding:12px 14px; border-radius:12px; border:1.5px solid var(--line); font-size:15px; font-weight:700; background:#f8fafc; }
+    .cta { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; border-radius:18px; padding:22px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-top:18px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:11px 22px; border-radius:999px; text-decoration:none; font-weight:900; border:1px solid var(--line); background:#fff; color:var(--brand-dark); }
+    .btn.gold { background:#fbbf24; color:#0f172a; border-color:transparent; }
+    .links { display:flex; flex-wrap:wrap; gap:10px; }
+    .links a { padding:8px 14px; border-radius:999px; background:#f8fafc; border:1px solid var(--line); text-decoration:none; color:var(--brand-dark); font-weight:800; font-size:13.5px; }
+    footer { text-align:center; color:var(--muted); font-size:14px; padding-bottom:32px; }
+    @media(max-width:740px){ .calc-grid{grid-template-columns:1fr;} .btn{width:100%;} }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/uploadready/">← UploadReady 규격 검사기</a>
+    <nav>
+      <a href="/uploadready/passport-gov24/">여권사진 규격검사</a>
+      <a href="/uploadready/resume-photo-kb/">이력서·토익 규격</a>
+      <a href="https://play.google.com/store/apps/details?id=com.uploadready.app&referrer=utm_source%3Dweb_seo%26utm_medium%3Dlongtail%26utm_campaign%3Dconvenience_4x6">Google Play</a>
+    </nav>
+  </header>
+  <main>
+    <section class="card">
+      <span class="badge">사진관 20,000원 → 편의점·포토프린터 500~1,000원대</span>
+      <h1>편의점·다이소 4×6 인화지 증명사진 8장 만들기</h1>
+      <p style="color:var(--muted); margin:0 0 14px;">여권(3.5×4.5cm)이나 반명함(3×4cm) 사진을 4×6 인치 인화지 한 장에 8컷으로 배치하면 무인 사진 인화기에서 일반 사진 인화 가격으로 출력할 수 있습니다.</p>
+      <label for="cutType" style="display:block; font-weight:800; font-size:14px; margin-bottom:6px;">원하는 증명사진 규격 선택</label>
+      <select id="cutType" onchange="updateSheet()">
+        <option value="passport">여권 · 운전면허 · 신분증 (3.5 × 4.5cm)</option>
+        <option value="half">이력서 · 학생증 · 자격증 반명함 (3.0 × 4.0cm)</option>
+      </select>
+      <div class="calc-grid">
+        <div class="stat"><small>4×6 시트 권장 해상도 (300DPI)</small><strong id="pxOut">1200 × 1800px</strong></div>
+        <div class="stat"><small>한 장당 출력 매수</small><strong id="cntOut">최대 8장 (3.5×4.5cm)</strong></div>
+        <div class="stat"><small>사진관 대비 예상 절감액</small><strong id="saveOut">약 19,000원 절약</strong></div>
+      </div>
+      <div class="cta">
+        <div>
+          <strong style="font-size:17px;">폰에서 여백 맞춘 4×6 8매 JPG·PDF를 3초 만에 만들고 싶다면?</strong>
+          <p style="margin:4px 0 0; font-size:14px; opacity:.92;">UploadReady 앱에서 3.5×4.5cm / 3×4cm 재단선과 가장자리 여백이 들어간 300DPI 4×6 인화 시트를 무료로 저장하세요.</p>
+        </div>
+        <a class="btn gold" href="https://play.google.com/store/apps/details?id=com.uploadready.app&referrer=utm_source%3Dweb_seo%26utm_medium%3Dlongtail%26utm_campaign%3Dconvenience_4x6">4×6 인화 시트 만들기 (무료 앱) →</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 10px; font-size:21px;">인화기에서 얼굴이 커져 잘리는 실수 막는 법 3가지</h2>
+      <ol style="margin:0; padding-left:20px; color:#334155;">
+        <li style="margin-bottom:8px;"><strong>'화면 채우기 / 테두리 없음' 끄기</strong>: 키오스크 기본값이 확대 상태면 5~8% 커져 3.5cm 폭이 3.8cm로 늘어나 규격 탈락합니다.</li>
+        <li style="margin-bottom:8px;"><strong>외곽 재단 여백이 포함된 4×6 시트 쓰기</strong>: 시트 자체에 바깥 흰 여백이 있으면 확대 보정이 걸려도 안쪽 8장은 규격이 유지됩니다.</li>
+        <li><strong>가위질 전 자로 3.5×4.5cm 1차 측정</strong>: 여권·주민센터 오프라인 제출 시 모서리 선을 따라 정밀하게 자르세요.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 12px; font-size:20px;">관련 무료 사진 도구</h2>
+      <div class="links">
+        <a href="/uploadready/passport-gov24/">정부24 여권사진 413×531 검사기</a>
+        <a href="/uploadready/resume-photo-kb/">이력서 100KB · 토익 규격표</a>
+        <a href="/uploadready/">UploadReady 전체 도구</a>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 Fortune Atelier · <a href="/uploadready/privacy.html">개인정보처리방침</a> · <a href="/app-ads.txt">app-ads.txt</a></footer>
+  <script>
+    function updateSheet() {
+      const v = document.getElementById("cutType").value;
+      if (v === "passport") {
+        document.getElementById("cntOut").textContent = "최대 8장 (3.5×4.5cm)";
+        document.getElementById("saveOut").textContent = "약 19,000원 절약";
+      } else {
+        document.getElementById("cntOut").textContent = "최대 8장 (3.0×4.0cm)";
+        document.getElementById("saveOut").textContent = "약 14,000원 절약";
+      }
+    }
+  </script>
+</body>
+</html>
