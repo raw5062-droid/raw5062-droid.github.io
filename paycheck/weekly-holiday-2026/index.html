@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <title>2026·2027 주휴수당 계산기 &amp; 5인 미만·수습기간 법정 지급 기준 - 월급체크</title>
+  <meta name="description" content="5인 미만 매장이나 수습기간 알바도 주 15시간 이상 개근하면 주휴수당을 받을 수 있습니다. 2026(10,320원)·2027(10,700원) 기준 내 주휴수당을 3초 만에 계산하세요.">
+  <link rel="canonical" href="https://raw5062-droid.github.io/paycheck/weekly-holiday-2026/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "월급체크 - 주휴수당·야근·PDF명세서 스캔 계산기",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Android, Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "url": "https://raw5062-droid.github.io/paycheck/weekly-holiday-2026/",
+    "installUrl": "https://play.google.com/store/apps/details?id=com.codex.paycheck&referrer=utm_source%3Dweb_seo%26utm_medium%3Dlongtail%26utm_campaign%3Dweekly_holiday_2026"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "5인 미만 매장과 수습기간에도 주휴수당을 주나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네. 야간·연장 1.5배 가산수당만 5인 미만 예외일 뿐, 1주 소정근로시간 15시간 이상이고 개근했다면 5인 미만 매장·수습기간·단기 알바 모두 주휴수당은 법정 필수 지급 대상입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "1주 하루만 결근해도 그 주 주휴수당이 빠지나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네, 계약한 소정근로일 중 1일이라도 무단결근하면 그 주는 개근 요건을 충족하지 못해 주휴수당이 발생하지 않습니다. 단 지각·조퇴나 연차·사장님 지시 휴무는 결근이 아니므로 정상 지급됩니다."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#f3f8f6; --card:#fff; --text:#0f172a; --muted:#475569; --line:#d5e4de; --brand:#059669; --brand-dark:#065f46; --soft:#ecfdf5; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Segoe UI",sans-serif; background:radial-gradient(circle at top left,#d1fae5 0,transparent 36rem),var(--bg); color:var(--text); line-height:1.65; word-break:keep-all; }
+    header, main { width:min(980px,calc(100% - 32px)); margin:0 auto; }
+    header { padding:20px 0 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .brand { font-weight:900; font-size:18px; color:var(--brand-dark); text-decoration:none; }
+    nav { display:flex; gap:14px; flex-wrap:wrap; font-size:14px; }
+    nav a { color:var(--muted); text-decoration:none; font-weight:700; }
+    main { padding:26px 0 64px; display:grid; gap:20px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:clamp(22px,4vw,34px); box-shadow:0 16px 40px rgba(6,95,70,.06); }
+    .pill { display:inline-flex; padding:6px 14px; border-radius:999px; background:var(--soft); color:var(--brand-dark); font-size:13px; font-weight:800; }
+    h1 { margin:10px 0; font-size:clamp(26px,4.6vw,40px); line-height:1.18; }
+    .grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:14px 0; }
+    label { display:block; font-weight:800; font-size:14px; margin-bottom:6px; }
+    input { width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid var(--line); font-size:16px; font-weight:700; background:#f8fafc; }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+    .chip { padding:6px 12px; border-radius:999px; border:1px solid #a7f3d0; background:var(--soft); color:var(--brand-dark); font-weight:800; font-size:13px; cursor:pointer; }
+    .res { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:14px; }
+    .stat { background:#f8fafc; border:1px solid var(--line); border-radius:14px; padding:15px; }
+    .stat small { display:block; color:var(--muted); font-size:13px; font-weight:700; }
+    .stat strong { display:block; font-size:21px; color:var(--brand-dark); margin-top:4px; }
+    .cta { background:linear-gradient(135deg,#065f46,#059669); color:#fff; border-radius:18px; padding:22px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-top:16px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:11px 22px; border-radius:999px; text-decoration:none; font-weight:900; background:#fbbf24; color:#0f172a; }
+    .links { display:flex; flex-wrap:wrap; gap:10px; }
+    .links a { padding:8px 14px; border-radius:999px; background:#f8fafc; border:1px solid var(--line); text-decoration:none; color:var(--brand-dark); font-weight:800; font-size:13.5px; }
+    footer { text-align:center; color:var(--muted); font-size:14px; padding-bottom:32px; }
+    @media(max-width:740px){ .grid2,.res{grid-template-columns:1fr;} .btn{width:100%;} }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/paycheck/">← 월급체크 전체 계산기</a>
+    <nav>
+      <a href="/">도구 허브</a>
+      <a href="/privacy/paycheck/">개인정보처리방침</a>
+      <a href="https://play.google.com/store/apps/details?id=com.codex.paycheck&referrer=utm_source%3Dweb_seo%26utm_medium%3Dlongtail%26utm_campaign%3Dweekly_holiday_2026">Google Play</a>
+    </nav>
+  </header>
+  <main>
+    <section class="card">
+      <span class="pill">5인 미만 · 수습기간 구분 없이 주 15시간↑ 개근 시 의무</span>
+      <h1>2026·2027 주휴수당 1주 / 1달 즉시 계산기</h1>
+      <p style="color:var(--muted); margin:0 0 12px;">시급과 일주일 근무시간만 입력하면 법정 주휴수당(1주·1개월)이 바로 계산됩니다. 계산 공식: (1주 소정근로시간 ÷ 40) × 8 × 시급 (최대 8시간 기준).</p>
+      <div class="grid2">
+        <div>
+          <label for="w">내 시급 (원)</label>
+          <input id="w" type="number" value="10320" min="0" step="10" oninput="runCalc()">
+          <div class="chips">
+            <button type="button" class="chip" onclick="setW(10320)">2026 최저 10,320원</button>
+            <button type="button" class="chip" onclick="setW(10700)">2027 최저 10,700원</button>
+          </div>
+        </div>
+        <div>
+          <label for="h">1주 근무시간 (시간)</label>
+          <input id="h" type="number" value="20" min="1" max="52" step="0.5" oninput="runCalc()">
+          <div class="chips">
+            <button type="button" class="chip" onclick="setH(15)">주 15시간</button>
+            <button type="button" class="chip" onclick="setH(20)">주 20시간</button>
+            <button type="button" class="chip" onclick="setH(40)">주 40시간</button>
+          </div>
+        </div>
+      </div>
+      <div class="res" aria-live="polite">
+        <div class="stat"><small>1주 주휴수당</small><strong id="wkHoliday">0원</strong></div>
+        <div class="stat"><small>한 달(4.345주) 주휴수당</small><strong id="moHoliday">0원</strong></div>
+        <div class="stat"><small>주휴 포함 실질 시급 (×1.2)</small><strong id="effWage">0원</strong></div>
+      </div>
+      <div class="cta">
+        <div>
+          <strong style="font-size:17px;">급여명세서 PDF를 넣으면 빠진 주휴·야간수당을 3초 만에 찾아줍니다</strong>
+          <p style="margin:4px 0 0; font-size:14px; opacity:.92;">월급체크 앱(Google Play 검색: '월급체크 pdf')에서 누락 수당 계산 + 정중 확인 카톡 문구 + 증빙 PDF까지 무료로 쓰세요.</p>
+        </div>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.codex.paycheck&referrer=utm_source%3Dweb_seo%26utm_medium%3Dlongtail%26utm_campaign%3Dweekly_holiday_2026">월급체크 앱 무료 설치 →</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 12px; font-size:20px;">5인 미만·수습기간 자주 속는 3가지 함정</h2>
+      <ul style="margin:0; padding-left:20px; color:#334155;">
+        <li style="margin-bottom:8px;"><strong>"5인 미만은 주휴수당 없다?"</strong> → 거짓. 야간·연장 1.5배만 예외이고 주휴수당과 퇴직금(1년↑)은 필수입니다.</li>
+        <li style="margin-bottom:8px;"><strong>"수습기간 3개월은 주휴수당 없다?"</strong> → 거짓. 주 15시간 이상 계약하고 개근했다면 첫 주부터 발생합니다.</li>
+        <li><strong>"손님 없어서 앉아 있던 시간은 무급?"</strong> → 거짓. 자유 외출이 안 되고 대기한 시간은 100% 유급 근로시간입니다.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 12px; font-size:20px;">관련 무료 도구</h2>
+      <div class="links">
+        <a href="/paycheck/">세금·4대보험·야간수당 포함 월급 전체 계산기</a>
+        <a href="/">Fortune Atelier 유틸리티 허브</a>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 Fortune Atelier · <a href="/privacy/paycheck/">개인정보처리방침</a> · <a href="/app-ads.txt">app-ads.txt</a></footer>
+  <script>
+    const fmt = n => Math.round(n).toLocaleString("ko-KR") + "원";
+    function setW(v){ document.getElementById("w").value = v; runCalc(); }
+    function setH(v){ document.getElementById("h").value = v; runCalc(); }
+    function runCalc(){
+      const w = Number(document.getElementById("w").value) || 0;
+      const h = Number(document.getElementById("h").value) || 0;
+      const wh = h >= 15 ? (Math.min(40, h) / 40) * 8 * w : 0;
+      document.getElementById("wkHoliday").textContent = h >= 15 ? fmt(wh) : "0원 (주 15h 미만)";
+      document.getElementById("moHoliday").textContent = fmt(wh * 4.345);
+      document.getElementById("effWage").textContent = h >= 15 ? fmt(w * (1 + Math.min(40, h) / (h * 5))) : fmt(w);
+    }
+    runCalc();
+  </script>
+</body>
+</html>
