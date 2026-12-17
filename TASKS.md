@@ -25,6 +25,13 @@
 
 ## 반영 기록
 
+- 2026-12-18 06:50 KST: [스레드 `@cartsensor.kr` · `@salkka_malkka_diary` 바이오·링크 교체 완료 + 조회수 회복 패치 적용]
+  - ① **스레드 바이오·링크 교체 완료 (캐시 우회 새로고침 검증)**:
+    - `@cartsensor.kr`: 기존 `blog.naver.com/cartsensor` 제거 → **`https://raw5062-droid.github.io/cart/`** + 3줄 바이오(`👇 오늘 제품은 프로필 링크 1번`) 저장 확인.
+    - `@salkka_malkka_diary`: 기존 `blog.naver.com/salggamargga` 제거 → **`https://raw5062-droid.github.io/food/`** + 3줄 바이오(`👇 오늘 제품은 프로필 링크 1번`) 저장 확인.
+    - `@afterwork.applab`: 현재 Chrome 디버깅 세션에 탭 미노출(미로그인)로 보류 (`raw5062-droid.github.io` 링크는 이미 연결돼 있으며 마지막 1줄 `👇 만든 앱·도구는 프로필 링크`만 추가 필요).
+  - ② **조회수 회복 패치 적용**: 스레드 `cart_promo`·`food_promo` 저노출 링크/이미지 홍보 슬롯 중단 및 `cart_organic`·`food_organic` 순수 `TEXT` 전환(`threads_free_author.mjs`), 인스타 사진 슬라이드쇼 릴스 자동 발행 차단 + `@sseobom.note` `12-18~19` 휴식(`ig_daily_runner.py`), `12-19 쿠쿠 가열식 가습기` 릴스 한국어 내레이션(`edge_tts`) 탑재(`drop_humidifier_reel.mp4`).
+
 - 2026-12-16 22:28 KST: [운영 충돌 3종 패치 & 탄소매트 슈퍼싱글 정렬 완료]
   - ① **기한 만료 1번 고정 자동 해제**(`build_coupang_hub.py`): `2026-12-16 19:30 전까지` 지시가 지나 `food` 1번이 최근 게시 릴스 제품(`강원도 금바위 감자옹심이 900g`)과 자동 일치되도록 복원(이후 `12-17` 부채살·`12-19` 가습기 게시 시 즉시 연동; `cart` 먼지털이개 핀은 `12-18` 예정 기한까지 유지).
   - ② **동일 제품 연속 재게시 방지 + `12-21~23` 로컬 중복 게시 스킵**(`ig_daily_runner.py`): 최근 7일 내 게시 제품 우선 회피 및 직전 제품 연속 반복 차단을 적용했고, 뮤즈 예약 게시일(`12-21` cart / `12-22` food / `12-23` app_hub)에는 로컬 자동 업로드를 `skipped_muse_handoff`로 자동 건너뛰도록 가드 추가.
