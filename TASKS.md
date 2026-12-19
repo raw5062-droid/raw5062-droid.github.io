@@ -32,6 +32,16 @@
 
 ## 반영 기록
 
+- 2026-12-19 14:14 KST: [@sseobom.note 인스타그램 자동 발행 영구 중지 완료 — 똑똑이(Muse) 단독 운영 이관]
+  - **중지 범위 (`@sseobom.note` / `app_hub` 인스타그램 한정)**:
+    - Windows 작업 스케줄러 `SNS-Hub-Instagram-AppHub` 비활성화 (`Disabled`)
+    - `sns_hub/channels.json`의 `app_hub` (`@sseobom.note`) `"enabled": false` 처리 및 `ig_daily_runner.py` 영구 이관 스킵 가드(`skipped_muse_ownership`) 적용
+    - 예약·대기 중인 로컬 `app_hub`/`sseobom` 우선 발행 큐 없음 확인 (`--dry-run`에서 `app_hub` 완전 제외 검증)
+  - **유지 범위 (나머지 계정 자동화 변동 없음)**:
+    - 인스타: `@cartsensor.kr`, `@salkka_malkka_diary` (`Ready`)
+    - 스레드: `@cartsensor.kr`, `@salkka_malkka_diary`, `@gochigo.zip`, `@afterwork.applab`, `@saju.maniac` (`Ready`)
+    - 동기화: `SNS-Hub-Tasks-Sync` 15분 주기 (`Ready`)
+
 - 2026-12-18 06:50 KST: [스레드 `@cartsensor.kr` · `@salkka_malkka_diary` 바이오·링크 교체 완료 + 조회수 회복 패치 적용]
   - ① **스레드 바이오·링크 교체 완료 (캐시 우회 새로고침 검증)**:
     - `@cartsensor.kr`: 기존 `blog.naver.com/cartsensor` 제거 → **`https://raw5062-droid.github.io/cart/`** + 3줄 바이오(`👇 오늘 제품은 프로필 링크 1번`) 저장 확인.
