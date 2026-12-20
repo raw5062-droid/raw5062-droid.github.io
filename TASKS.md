@@ -32,6 +32,28 @@
 
 ## 반영 기록
 
+- 2026-12-20 19:08 KST: [@wolgeup.checknote 테스트 1건 제작·검수·Drive 납품 완료 (발행 금지 유지)]
+  - **파일명 및 Drive 위치 (`02_Published_Assets` 고정 ID `1d5IxL4_Y4t8Hn-rSIGGkAB7IKiKndO04`, 새 폴더 생성 없음):**
+    - `test_20261220_wolgeup_broll_v1.mp4` (Drive ID: `1QDNxeT5tAHUPXV_lgxp1p7krAm4MVC6i`, `8,393,295`B, `1080×1920`, `30fps`, `17.33s`, `h264 + aac 44.1kHz stereo`)
+    - `test_20261220_wolgeup_broll_v1.md` (Drive ID: `1DoH1hPK_Czi5Qwsh_O7oaoChaVlDzROp`, `1,822`B — 자연어 캡션 초안 + AI 연출 고지)
+  - **사용 도구 & 프로젝트:**
+    - 영상: Google Flow (`Veo 3.1 - Lite`, `9:16`, `720p`, `8초` × 3클립, 워터마크 OFF) — `https://flow.google.com/project/cf15eab3-f586-4400-a8e1-4f1edf9821aa`
+    - 음악: Google Flow Music (`Lyria 4`, `"Financial Warmth"`, `30.32s` WAV 신규 생성) — `https://www.flowmusic.app/song/32a498b7-a8b9-4192-bc90-79d33ae85b62`
+    - 음성: Flow 자체 한국어 음성 전면 제거(`-an`) → `edge_tts` `ko-KR-SunHiNeural` (`+20%`, 여성 음성·발음 직접 청취 검수 통과)
+  - **크레딧 소모량 및 하루 제작 가능량:**
+    - 잔액 변동: `6,370` → `6,350` (총 **`20` 크레딧** 소모: 1차 3클립 `15` + Clip 1 QC 불합격 재생성 `5`; `12월 28일 23:17` 초기화)
+    - 하루 가능량: `Veo 3.1 - Lite` 기준 1편(3클립, 재시도 포함 `15~25` 크레딧) → 잔여 `6,350` 크레딧으로 약 `254~423`편 가능(하루 2~3건 = 하루 `30~75` 크레딧).
+  - **접근 경로 및 예약 실행 제약:**
+    - Flow/Veo 접근: 내장 Chrome 브라우저로 `https://flow.google.com/` 직접 조작(`raw5062@gmail.com` ULTRA 로그인). `GEMINI_FREE_API_KEY`에는 Veo 모델 없음(`[]`).
+    - 예약 실행: 로컬 PC(Windows 작업 스케줄러·Antigravity) 전용이므로 **PC 꺼짐·절전 시 동작 불가**(켜져 있고 Chrome 세션 유지 시에만 가능).
+  - **검수 결과 (PASS):**
+    - Clip 1 1차본에서 지폐 숫자 깨짐(`"10100"`), 계산기 자판 왜곡, 피부톤 불일치 발견 → 즉시 폐기 및 재생성 후 전 클립 손가락·동작·연속성 재검수 통과.
+    - Clip 3 `0~4.2s` 구간 사용(이후 영수증 잔글씨 제외).
+    - 자막: 한 줄 최대 13자, 2줄, 정중앙(`25%~65%` 안전 구간 내), `"문턱"` 미사용(`"25% 기준"`).
+    - 음량: `volumedetect` `mean_volume: -17.6 dB`, `max_volume: -2.2 dB` (정상, 클리핑 없음).
+  - **발행 금지 잠금 유지:** `SNS-Hub-Instagram-AppHub: Disabled`, `sns_hub/channels.json` `app_hub.enabled: false` (`handoffOwner: "muse"`).
+
+
 - 2026-12-20 18:45 KST: [앱 허브·ASO·스레드 실수요자 전환 개편 완료 (참고용 — `@sseobom.note` 인스타 소유권 변동 없음)]
   - **웹 허브 업데이트 배포 (`raw5062-droid.github.io/` & `/fortune/`)**:
     - 상단 1탭 도구 모음에 `사주매니아 v2.3.2` · `월급체크 v2.1.2` · `AssetGate(1초 샘플 체험)` · `셀러마진랩` · `UploadReady v2.1.2` 배치 및 `사주매니아` 카드 최상단 추가.
