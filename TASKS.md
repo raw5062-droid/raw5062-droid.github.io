@@ -32,6 +32,14 @@
 
 ## 반영 기록
 
+- 2026-12-20 19:20 KST: [IG 100% Google Flow + Flow Music 릴스 전환 완료 + 앱 실화면 샘플 데모 3편 제작]
+  - **인스타 캐러셀 전면 중지 (`ALLOW_COMMERCE_CAROUSEL = False`)**:
+    - `food` (`2026-12-20 19:35+10m`): `맛있닭 소스 통 닭가슴살 30팩` 캐러셀 → **신규 Flow 1080p 릴스**(`drop_masitdak_chicken_reel.mp4`, `17.35s`) + Flow Music(`flow_food_financial_warmth.wav`) 교체 완료.
+    - `cart` (`2026-12-22 19:25+10m`): `필립스 핸디형 스팀다리미 7000` 캐러셀 → **신규 Flow 1080p 릴스**(`drop_philips_steamer_reel.mp4`, `18.30s`) + Flow Music(`flow_cart_upbeat_info.mp3`) 교체 완료.
+    - `food` (`2026-12-24 19:35+10m`): `2026-12-22-salkka.mp4` BGM도 정품 Flow Music(`flow_food_financial_warmth.wav`)으로 재합성 완료 (`carefree.mp3` 전면 제거).
+    - 오늘(`2026-12-20 19:25+10m`) `cart` `2026-12-21-cartsensor.mp4` 및 `19:35+10m` `food` `drop_masitdak_chicken_reel.mp4` 모두 자동 발행 준비(`dry_run_ready`, `REELS`) 완료.
+  - **앱 데모 샘플 MP4 3편**: `promo_kit/deliverables/app_demos_20261220/` (`01_assetgate_1sec_sample.mp4`, `02_sajumania_ipchun_v232.mp4`, `03_paycheck_sticky_v212.mp4`).
+
 - 2026-12-20 19:08 KST: [@wolgeup.checknote 테스트 1건 제작·검수·Drive 납품 완료 (발행 금지 유지)]
   - **파일명 및 Drive 위치 (`02_Published_Assets` 고정 ID `1d5IxL4_Y4t8Hn-rSIGGkAB7IKiKndO04`, 새 폴더 생성 없음):**
     - `test_20261220_wolgeup_broll_v1.mp4` (Drive ID: `1QDNxeT5tAHUPXV_lgxp1p7krAm4MVC6i`, `8,393,295`B, `1080×1920`, `30fps`, `17.33s`, `h264 + aac 44.1kHz stereo`)
