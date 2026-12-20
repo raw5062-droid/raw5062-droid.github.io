@@ -32,6 +32,12 @@
 
 ## 반영 기록
 
+- 2026-12-20 18:45 KST: [앱 허브·ASO·스레드 실수요자 전환 개편 완료 (참고용 — `@sseobom.note` 인스타 소유권 변동 없음)]
+  - **웹 허브 업데이트 배포 (`raw5062-droid.github.io/` & `/fortune/`)**:
+    - 상단 1탭 도구 모음에 `사주매니아 v2.3.2` · `월급체크 v2.1.2` · `AssetGate(1초 샘플 체험)` · `셀러마진랩` · `UploadReady v2.1.2` 배치 및 `사주매니아` 카드 최상단 추가.
+    - `@sseobom.note` 프로필 링크 랜딩 시에도 최신 v2.1.2 하단 고정 요약·저장 바 기능이 안내되도록 정렬 완료 (`SNS-Hub-Instagram-AppHub`는 기존대로 `Disabled` 유지).
+  - **Play 프로덕션 심사 제출 완료 (2026-12-20)**: `오늘의 운세 v2.3.2 (169)`, `월급체크 v2.1.2 (30)`, `UploadReady v2.1.2 (29)` + ko-KR ASO 설명 최신화.
+
 - 2026-12-19 23:15 KST: [@cartsensor.kr · @salkka_malkka_diary 인스타 로컬 전담 발행 확정 + 12/20~25 고단가 큐 세팅 완료]
   - **운영 분담 확정 (사용자 결정)**:
     - `@cartsensor.kr` · `@salkka_malkka_diary` 인스타 2계정은 안티그래비티 로컬 직접 발행 전담 (`SNS-Hub-Instagram-Cart` 19:25+10m / `SNS-Hub-Instagram-Food` 19:35+10m 골든타임 재배치 완료).
