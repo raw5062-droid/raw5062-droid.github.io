@@ -32,6 +32,14 @@
 
 ## 반영 기록
 
+- 2026-12-21 00:53 KST: [신규 Flow Music 3곡 직접 확보·전량 교체 + `ig_api.py` `cover_url` 타임아웃 폴백 수정]
+  - **직접 다운로드 & `ffprobe` 검증 (`sns_hub/assets/bgm/`, `aac 48kHz stereo`)**:
+    - `flow_food_fresh_groove.m4a` (`902,269`B, `50.28s`), `flow_cart_modern_clean.m4a` (`487,610`B, `30.21s`), `flow_app_demo_tech.m4a` (`537,855`B, `30.06s`).
+  - **전량 교체 완료**:
+    - IG Flow 릴스 4편(`drop_masitdak_chicken_reel.mp4`, `drop_philips_steamer_reel.mp4`, `2026-12-21-cartsensor.mp4`, `2026-12-22-salkka.mp4`) 및 앱 데모 MP4 3편(`promo_kit/deliverables/app_demos_20261220/`).
+    - `reel_maker.py`, `render_muse_batch_20261221.py`, `render_app_demos_20261220.py` 기본 BGM 1순위 갱신 완료.
+  - **어젯밤(`12/20 19:33·19:41`) IG 발행 실패 원인 수정**: 외부 `cover_url` `HTTP 400: Timeout` 발생 시 `cover_url` 없이 컨테이너 생성을 1회 자동 재시도하도록 `ig_api.py` 수정 (`20261221` `cart`/`food` 드라이런 모두 `dry_run_ready`, 오늘 `19:33`/`19:43` 자동 발행 예정).
+
 - 2026-12-20 19:20 KST: [IG 100% Google Flow + Flow Music 릴스 전환 완료 + 앱 실화면 샘플 데모 3편 제작]
   - **인스타 캐러셀 전면 중지 (`ALLOW_COMMERCE_CAROUSEL = False`)**:
     - `food` (`2026-12-20 19:35+10m`): `맛있닭 소스 통 닭가슴살 30팩` 캐러셀 → **신규 Flow 1080p 릴스**(`drop_masitdak_chicken_reel.mp4`, `17.35s`) + Flow Music(`flow_food_financial_warmth.wav`) 교체 완료.
