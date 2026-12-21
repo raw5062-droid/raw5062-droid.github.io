@@ -336,3 +336,4 @@ Muse가 검수해서 통과하면 그때부터 하루 2~3건 양산으로 넘어
 ## 납품 기한
 오늘 2026-12-21 오후 발행에 쓸 수 있게, 1건을 먼저 납품하고 이어서 2건을 납품해라. 늦어지면 TASKS.md 반영 기록에 늦는 이유를 적어라.
 - 2026-12-21 15:51 KST: 정전·AI해킹·금융/결제 마비 대비 릴스 **총 3편(1릴스=1상품=링크1번)** 확정·큐 교체 완료 (`@cartsensor.kr` `20261223` SUKI 라디오 `29.71s`, `@salkka_malkka_diary` `20261223` 동원참치 24캔 단독 `22.08s` + `20261226` 이지밥 발열 비빔밥 10개 단독 `22.87s`; 합본 `emergency_food_2set_20261223` 큐 제거)
+- 2026-12-21 16:45 KST: `ingest_drive_research.py` `@wolgeup.checknote` 자동 분류 큐(`wolgeup_research_queue.json`) 연결 + `wolgeup_auto_factory.py` + Windows 예약 작업 **`SNS-Hub-Wolgeup-Factory`**(`09:10`/`13:10`/`17:10` KST 하루 3회, 직접 발행 금지 유지) 등록 완료.
