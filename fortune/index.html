@@ -7,6 +7,25 @@
   <title>사주매니아 · 2027 정미년(丁未年) 무료 신년운세 &amp; 사주 일주 조회</title>
   <meta name="description" content="생년월일만으로 정통 만세력 60갑자 일주와 2027년 정미년(붉은 양의 해) 신년운세 핵심 키워드를 무료 조회하세요. v2.3.2 12절기 정밀 절입 시각(KST 시:분) 계산 &amp; AI 관상·손금 스캔.">
   <link rel="canonical" href="https://raw5062-droid.github.io/fortune/">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4T3RMLRB0C"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4T3RMLRB0C', { send_page_view: true });
+    window.__trackEvent = function(name, params) {
+      try {
+        var qs = new URLSearchParams(window.location.search || '');
+        var payload = Object.assign({
+          utm_source: qs.get('utm_source') || '(direct)',
+          utm_medium: qs.get('utm_medium') || '(none)',
+          utm_content: qs.get('utm_content') || ''
+        }, params || {});
+        gtag('event', name, payload);
+      } catch (e) {}
+    };
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -247,6 +266,22 @@
       }
     }
     applyCopy();
+    document.getElementById("calcBtn").addEventListener("click", () => {
+      if (window.__trackEvent) window.__trackEvent("fortune_calculate", { trigger: "calc_button", lang: lang });
+    });
+    document.querySelectorAll('a[href*="play.google.com"]').forEach((a, idx) => {
+      a.addEventListener("click", () => {
+        if (window.__trackEvent) {
+          const loc = a.id || ("link_" + idx);
+          window.__trackEvent("play_store_click", { app_id: "com.yourbrand.dailyfortune", cta_location: loc });
+        }
+      });
+    });
+    document.querySelectorAll('a[href*="/fortune/2027-zodiac/"]').forEach((a) => {
+      a.addEventListener("click", () => {
+        if (window.__trackEvent) window.__trackEvent("zodiac_guide_click", { target: "/fortune/2027-zodiac/" });
+      });
+    });
   </script>
 </body>
 </html>
