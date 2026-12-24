@@ -30,7 +30,19 @@
 - 나머지 계정(@cartsensor.kr, @salkka_malkka_diary, @gochigo.zip, @afterwork.applab, @saju.maniac) 자동화는 그대로 유지해 주세요.
 - 중지 완료하면 아래 "반영 기록" 맨 위에 날짜·시간과 중지 범위를 적어 주세요. 똑똑이는 그 기록을 확인한 뒤에만 발행을 시작합니다(중복 발행 방지).
 
+## 현재 지시 (2026-12-25, @wolgeup.checknote Antigravity 직발행 공식 이관 — Muse 발행 종료)
+
+- **`@wolgeup.checknote` 발행 주체가 `antigravity_local`로 공식 이관됨 — Muse는 `@wolgeup.checknote` 직접 발행 중단(READ-ONLY / STANDBY).**
+- 운영 체제를 **Gemini(기획·리서치·검수) ↔ Antigravity(제작·직발행·집계) 2체제**로 단일화합니다.
+- `sns_hub/channels.json` `app_hub`: `igHandle: "wolgeup.checknote"`, `enabled: true`, `handoffOwner: "antigravity_local"`, `directPublishPolicy: "max_1_per_day_qc_required"`.
+- 발행은 `SNS-Hub-Instagram-AppHub` (`12:15~12:35 KST` 일 1편 분산 지터, `MaxAttempts=1` 재시도 0회) + 사전 린터·Whisper `large-v3` QC·`alimiter=0.70`(-1.0 dBTP 이하)·라이브 Graph API 중복 검증 통과 시에만 허용합니다.
+- Muse는 Track B 전용 SNS 보류 해제 시점까지 `@wolgeup.checknote` 직접 발행을 0건으로 유지합니다(중복 발행 방지).
+
 ## 반영 기록
+
+- 2026-12-25 01:20 KST: **`@wolgeup.checknote` 발행 주체가 `antigravity_local`로 공식 이관됨 — Muse는 `@wolgeup.checknote` 직접 발행 중단(READ-ONLY / STANDBY).**
+  - 전환 범위: `channels.json` (`app_hub.enabled: true`, `igHandle: "wolgeup.checknote"`, `handoffOwner: "antigravity_local"`), `wolgeup_auto_factory.py` (라이브 중복 검증 + 사전 린터 + Whisper `large-v3` + `alimiter=0.70` `-1.0 dBTP` 이하 + Unknown-Result Lock 재시도 0회 가드), `SNS-Hub-Instagram-AppHub` (`12:15 + PT20M` 일 1편 분산 큐).
+  - Gemini(기획·리서치·검수) ↔ Antigravity(제작·직발행·집계) 2체제로 단일화하며, Muse는 Track B 전용 SNS 보류 해제 전까지 STANDBY(직접 발행 0건)입니다.
 
 - 2026-12-24 09:57 KST [자동 감지]: 15분 동기화가 새 지시(1번 슬롯 — 카드한도 (파일 있음, 검수 대부분 완료), 2·3번 슬롯 — 안티그래비티 제작 지시 (TASKS.md 삽입용))를 로컬 대기열에 등록했습니다.
 
