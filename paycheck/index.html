@@ -7,6 +7,25 @@
   <title>2026·2027 시급·주휴수당·실수령액 계산기 &amp; PDF 급여명세서 스캔 - 월급체크</title>
   <meta name="description" content="2026년 최저시급(10,320원) 및 2027년 최저시급(10,700원) 기준 주휴수당, 5인 이상/미만 야간·연장수당, 4대보험·3.3% 공제 후 실수령액을 3초 만에 무료 계산하세요.">
   <link rel="canonical" href="https://raw5062-droid.github.io/paycheck/">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4T3RMLRB0C"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4T3RMLRB0C', { send_page_view: true });
+    window.__trackEvent = function(name, params) {
+      try {
+        var qs = new URLSearchParams(window.location.search || '');
+        var payload = Object.assign({
+          utm_source: qs.get('utm_source') || '(direct)',
+          utm_medium: qs.get('utm_medium') || '(none)',
+          utm_content: qs.get('utm_content') || ''
+        }, params || {});
+        gtag('event', name, payload);
+      } catch (e) {}
+    };
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -203,7 +222,11 @@
 
   <script>
     function fmt(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
-    function setWage(v) { document.getElementById("wage").value = v; calc(); }
+    function setWage(v) {
+      document.getElementById("wage").value = v;
+      calc();
+      if (window.__trackEvent) window.__trackEvent("paycheck_calculate", { trigger: "preset_chip", wage: v });
+    }
     function calc() {
       const wage = Number(document.getElementById("wage").value) || 0;
       const wh = Number(document.getElementById("weeklyHours").value) || 0;
@@ -243,6 +266,21 @@
       }
     }
     document.querySelectorAll("input, select").forEach(el => el.addEventListener("input", calc));
+    let _calcTracked = false;
+    document.querySelectorAll("input, select").forEach(el => el.addEventListener("change", () => {
+      if (!_calcTracked && window.__trackEvent) {
+        _calcTracked = true;
+        window.__trackEvent("paycheck_calculate", { trigger: "input_change" });
+      }
+    }));
+    document.querySelectorAll('a[href*="play.google.com"]').forEach((a, idx) => {
+      a.addEventListener("click", () => {
+        if (window.__trackEvent) {
+          const loc = a.closest("header") ? "header" : (a.closest(".hero") ? "hero" : (a.closest(".cta-box") ? "cta_box" : "link_" + idx));
+          window.__trackEvent("play_store_click", { app_id: "com.codex.paycheck", cta_location: loc });
+        }
+      });
+    });
     calc();
   </script>
 </body>
