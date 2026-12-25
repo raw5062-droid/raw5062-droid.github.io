@@ -7,6 +7,25 @@
   <title>2027년 정미년(丁未年) 12띠별 무료 신년운세 · 대박 띠 &amp; 황금달 조회 · 오늘의 운세</title>
   <meta name="description" content="출생연도만 선택하면 2027년 정미년(붉은 양의 해) 내 띠별 핵심 재물운·이동운·주의달 포인트를 무료로 확인할 수 있습니다. 오늘의 운세 앱에서 황금달 2개월과 AI 손금·관상도 지원.">
   <link rel="canonical" href="https://raw5062-droid.github.io/fortune/2027-zodiac/">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4T3RMLRB0C"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4T3RMLRB0C', { send_page_view: true });
+    window.__trackEvent = function(name, params) {
+      try {
+        var qs = new URLSearchParams(window.location.search || '');
+        var payload = Object.assign({
+          utm_source: qs.get('utm_source') || '(direct)',
+          utm_medium: qs.get('utm_medium') || '(none)',
+          utm_content: qs.get('utm_content') || ''
+        }, params || {});
+        gtag('event', name, payload);
+      } catch (e) {}
+    };
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -68,6 +87,10 @@
         <div id="zTitle" style="font-size:21px; font-weight:900; color:var(--gold-bright);"></div>
         <p id="zMsg" style="margin:8px 0 14px; color:#e5e2da;"></p>
         <a class="btn gold" href="https://play.google.com/store/apps/details?id=com.yourbrand.dailyfortune&referrer=utm_source%3Dweb_seo%26utm_medium%3Dlongtail%26utm_campaign%3Dzodiac_2027">내 사주 일주 + 2027 황금달 2개월 앱에서 무료 보기 →</a>
+        <div style="margin-top:10px;">
+          <a class="btn" id="kmongZodiacPdfBtn" style="width:100%; background:rgba(230,195,122,.14); color:var(--gold-bright); border:1px solid rgba(230,195,122,.55);" href="https://kmong.com/gig/978387" target="_blank" rel="noopener">📄 내 생년월일시 2027 맞춤 12개월 사주 PDF 받기 (10,000원 · 크몽 · 아이폰/PC 가능) →</a>
+        </div>
+        <p style="margin:8px 0 0; color:var(--muted); font-size:11.5px;">※ 전통 명리학 기반 참고용 콘텐츠이며 의료·법률·투자·재무 확정 판단이나 미래 보장이 아닙니다.</p>
       </div>
     </section>
 
@@ -80,6 +103,7 @@
       <h2 style="margin:0 0 12px; color:var(--gold-bright); font-size:19px;">더 깊은 무료 사주 서비스</h2>
       <div class="links">
         <a href="/fortune/">생년월일 정통 60갑자 일주 계산기</a>
+        <a href="https://kmong.com/gig/978387" target="_blank" rel="noopener">2027 정미년 12개월 맞춤 사주 PDF (크몽 10,000원)</a>
         <a href="https://play.google.com/store/apps/details?id=com.yourbrand.dailyfortune&referrer=utm_source%3Dweb_seo%26utm_medium%3Dlongtail%26utm_campaign%3Dzodiac_2027">오늘의 운세 v2.3 앱 (홈 위젯 · AI 손금·관상)</a>
       </div>
     </section>
@@ -108,6 +132,12 @@
     }
     document.getElementById("zAll").innerHTML = Z.map(i => `<div class="z-item"><strong>${i.n}</strong><div style="font-size:13px;color:var(--muted);">${i.t}</div></div>`).join("");
     checkZodiac();
+    const kmongZodiacPdfBtn = document.getElementById("kmongZodiacPdfBtn");
+    if (kmongZodiacPdfBtn) {
+      kmongZodiacPdfBtn.addEventListener("click", () => {
+        if (window.__trackEvent) window.__trackEvent("kmong_saju_click", { gig_id: "978387", page: "zodiac_2027" });
+      });
+    }
   </script>
 </body>
 </html>
