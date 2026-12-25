@@ -173,6 +173,15 @@
             <a class="btn gold" id="ctaBtn" href="https://play.google.com/store/apps/details?id=com.yourbrand.dailyfortune&referrer=utm_source%3Dweb_seo%26utm_medium%3Dfortune_preview%26utm_campaign%3Dv232_launch">구글 플레이 '사주매니아' 무료 설치하기</a>
           </div>
         </div>
+        <div class="kmong-offer" style="padding:18px; border-radius:14px; background:linear-gradient(135deg,rgba(230,195,122,.14),rgba(180,83,9,.10)); border:1px solid rgba(230,195,122,.55); display:grid; gap:10px;">
+          <span style="display:inline-flex; width:fit-content; padding:4px 10px; border-radius:999px; background:rgba(230,195,122,.22); color:var(--gold-bright); font-size:11px; font-weight:800;" id="pdfOfferBadge">2027 신년 특가 · 아이폰/PC 가능 · 크몽 안전결제</span>
+          <strong style="color:var(--gold-bright); font-size:15.5px;" id="pdfOfferTitle">내 생년월일시(시주 포함) 2027 정미년 12개월 맞춤 사주 PDF (10,000원)</strong>
+          <p style="margin:0; color:#e5e2da; font-size:13px; line-height:1.55;" id="pdfOfferDesc">무료 미리보기는 생년월일 기준 일주 요약입니다. 태어난 시간(시주)까지 반영한 만세력 원국·오행 균형·1~12월 재물·이직·건강·관계 월별 달력·황금달/주의달 PDF(12~15p)를 24시간 내 받아보세요. (2인 궁합·택일 패키지 29,000원)</p>
+          <div>
+            <a class="btn gold" id="kmongPdfBtn" style="width:100%;" href="https://kmong.com/gig/978387" target="_blank" rel="noopener">📄 2027 맞춤 12개월 사주 PDF 신청하기 (10,000원 · 크몽) →</a>
+          </div>
+          <p style="margin:0; color:var(--muted); font-size:11.5px;" id="pdfOfferNote">※ 전통 명리학 기반 참고용 콘텐츠이며 의료·법률·투자·재무 확정 판단이나 미래 보장이 아닙니다.</p>
+        </div>
       </div>
     </section>
 
@@ -240,6 +249,11 @@
       document.getElementById("f1d").textContent = isKo ? "서버 사진 업로드 없이 기기 내부에서만 재물선·초중말년운을 정밀 분석합니다." : "On-device biometric line and harmony analysis with zero photo uploads.";
       document.getElementById("f2t").textContent = isKo ? "12절기 분 단위 절입 시각 & 위젯 (v2.3.2)" : "Minute-Precise Solar Terms & Widget (v2.3.2)";
       document.getElementById("f2d").textContent = isKo ? "입춘 등 절입일생 전/후 원탭 선택, 홈 배너광고 없는 다크 럭셔리 홈 + 1탭 위젯 고정으로 매일 운세·24종 사주·타로를 확인하세요." : "1-tap before/after solar-term split, Home Widget pin, Four Pillars, 10-year Daeun cycles, compatibility & 3-card tarot.";
+      document.getElementById("pdfOfferBadge").textContent = isKo ? "2027 신년 특가 · 아이폰/PC 가능 · 크몽 안전결제" : "2027 New Year Report · iPhone/PC · Kmong Escrow";
+      document.getElementById("pdfOfferTitle").textContent = isKo ? "내 생년월일시(시주 포함) 2027 정미년 12개월 맞춤 사주 PDF (10,000원)" : "Personal 2027 12-Month Four Pillars PDF Report (10,000 KRW)";
+      document.getElementById("pdfOfferDesc").textContent = isKo ? "무료 미리보기는 생년월일 기준 일주 요약입니다. 태어난 시간(시주)까지 반영한 만세력 원국·오행 균형·1~12월 재물·이직·건강·관계 월별 달력·황금달/주의달 PDF(12~15p)를 24시간 내 받아보세요. (2인 궁합·택일 패키지 29,000원)" : "The free preview covers only your birth-date Day Pillar. Order a custom 12-month Korean PDF including your birth-hour pillar, Five Elements balance, and monthly wealth/career/health calendar (12–15 pages, Kmong checkout).";
+      document.getElementById("kmongPdfBtn").textContent = isKo ? "📄 2027 맞춤 12개월 사주 PDF 신청하기 (10,000원 · 크몽) →" : "📄 Order 2027 12-Month Saju PDF on Kmong (10,000 KRW) →";
+      document.getElementById("pdfOfferNote").textContent = isKo ? "※ 전통 명리학 기반 참고용 콘텐츠이며 의료·법률·투자·재무 확정 판단이나 미래 보장이 아닙니다." : "※ Traditional astrology reference content only; not medical, legal, investment, or financial advice.";
       calcSaju();
     }
 
@@ -282,6 +296,12 @@
         if (window.__trackEvent) window.__trackEvent("zodiac_guide_click", { target: "/fortune/2027-zodiac/" });
       });
     });
+    const kmongPdfBtn = document.getElementById("kmongPdfBtn");
+    if (kmongPdfBtn) {
+      kmongPdfBtn.addEventListener("click", () => {
+        if (window.__trackEvent) window.__trackEvent("kmong_saju_click", { gig_id: "978387", page: "fortune_home", lang: lang });
+      });
+    }
   </script>
 </body>
 </html>
