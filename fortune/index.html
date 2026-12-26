@@ -135,6 +135,9 @@
       border:1px solid rgba(230,195,122,.28); display:grid; gap:10px;
     }
     .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+    .pdf-sample-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin:2px 0; }
+    .pdf-sample-card { display:grid; gap:4px; text-decoration:none; color:var(--muted); font-size:11.5px; font-weight:700; text-align:center; }
+    .pdf-sample-card img { width:100%; height:auto; display:block; border-radius:10px; border:1px solid rgba(230,195,122,.35); background:#0b0c10; }
     .mini { background:var(--surface); border:1px solid var(--hair); border-radius:16px; padding:16px; }
     .mini h3 { margin:0 0 4px; font-size:15px; color:var(--text); }
     .mini p { margin:0; font-size:13px; color:var(--muted); }
@@ -177,6 +180,20 @@
           <span style="display:inline-flex; width:fit-content; padding:4px 10px; border-radius:999px; background:rgba(230,195,122,.22); color:var(--gold-bright); font-size:11px; font-weight:800;" id="pdfOfferBadge">2027 신년 특가 · 아이폰/PC 가능 · 크몽 안전결제</span>
           <strong style="color:var(--gold-bright); font-size:15.5px;" id="pdfOfferTitle">내 생년월일시(시주 포함) 2027 정미년 12개월 맞춤 사주 PDF (10,000원)</strong>
           <p style="margin:0; color:#e5e2da; font-size:13px; line-height:1.55;" id="pdfOfferDesc">무료 미리보기는 생년월일 기준 일주 요약입니다. 태어난 시간(시주)까지 반영한 만세력 원국·오행 균형·1~12월 재물·이직·건강·관계 월별 달력·황금달/주의달 PDF(12~15p)를 24시간 내 받아보세요. (2인 궁합·택일 패키지 29,000원)</p>
+          <div class="pdf-sample-grid" aria-label="2027 사주 PDF 실제 샘플 미리보기">
+            <a class="pdf-sample-card" href="https://kmong.com/gig/978387" target="_blank" rel="noopener">
+              <img src="/fortune/samples/saju_sample_1_pillars.png" alt="사주 원국 및 오행 분포표 샘플" loading="lazy">
+              <span id="pdfCap1">① 원국·오행표</span>
+            </a>
+            <a class="pdf-sample-card" href="https://kmong.com/gig/978387" target="_blank" rel="noopener">
+              <img src="/fortune/samples/saju_sample_2_summary.png" alt="2027 정미년 핵심 운세 요약 샘플" loading="lazy">
+              <span id="pdfCap2">② 2027 핵심 요약</span>
+            </a>
+            <a class="pdf-sample-card" href="https://kmong.com/gig/978387" target="_blank" rel="noopener">
+              <img src="/fortune/samples/saju_sample_3_calendar.png" alt="2027년 1~12월 월별 운세 달력 샘플" loading="lazy">
+              <span id="pdfCap3">③ 1~12월 달력</span>
+            </a>
+          </div>
           <div>
             <a class="btn gold" id="kmongPdfBtn" style="width:100%;" href="https://kmong.com/gig/978387" target="_blank" rel="noopener">📄 2027 맞춤 12개월 사주 PDF 신청하기 (10,000원 · 크몽) →</a>
           </div>
@@ -254,6 +271,9 @@
       document.getElementById("pdfOfferDesc").textContent = isKo ? "무료 미리보기는 생년월일 기준 일주 요약입니다. 태어난 시간(시주)까지 반영한 만세력 원국·오행 균형·1~12월 재물·이직·건강·관계 월별 달력·황금달/주의달 PDF(12~15p)를 24시간 내 받아보세요. (2인 궁합·택일 패키지 29,000원)" : "The free preview covers only your birth-date Day Pillar. Order a custom 12-month Korean PDF including your birth-hour pillar, Five Elements balance, and monthly wealth/career/health calendar (12–15 pages, Kmong checkout).";
       document.getElementById("kmongPdfBtn").textContent = isKo ? "📄 2027 맞춤 12개월 사주 PDF 신청하기 (10,000원 · 크몽) →" : "📄 Order 2027 12-Month Saju PDF on Kmong (10,000 KRW) →";
       document.getElementById("pdfOfferNote").textContent = isKo ? "※ 전통 명리학 기반 참고용 콘텐츠이며 의료·법률·투자·재무 확정 판단이나 미래 보장이 아닙니다." : "※ Traditional astrology reference content only; not medical, legal, investment, or financial advice.";
+      document.getElementById("pdfCap1").textContent = isKo ? "① 원국·오행표" : "1. Four Pillars";
+      document.getElementById("pdfCap2").textContent = isKo ? "② 2027 핵심 요약" : "2. 2027 Summary";
+      document.getElementById("pdfCap3").textContent = isKo ? "③ 1~12월 달력" : "3. Monthly Calendar";
       calcSaju();
     }
 
