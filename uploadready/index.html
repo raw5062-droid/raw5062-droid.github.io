@@ -214,6 +214,17 @@
       </div>
 
       <div id="makerPanel" class="maker-panel">
+        <div class="tool-grid" style="margin-bottom:4px;">
+          <div style="grid-column: 1 / -1;">
+            <label for="cutGuideStyle">3) 재단선(가위선) 스타일 선택</label>
+            <select id="cutGuideStyle">
+              <option value="cornerMarks" selected>바깥 모서리 재단 마크만 (추천 · 잘라도 사진에 선 안 남음)</option>
+              <option value="lightGray">연한 회색 35% 얇은 실선 (가위질 편리 · 눈 안 아픔)</option>
+              <option value="dashed">얇은 회색 점선 가이드 (35% 회색)</option>
+              <option value="none">재단선 없음 (흰 여백만)</option>
+            </select>
+          </div>
+        </div>
         <div class="sliders-grid">
           <div class="slider-item">
             <label for="zoomRange"><span>확대/축소</span><span id="zoomVal">1.05×</span></label>
@@ -358,7 +369,18 @@
       };
 
       const fmtSel = document.getElementById("makerFormat");
+      const cutGuideSel = document.getElementById("cutGuideStyle");
       const fileInput = document.getElementById("makerPhotoInput");
+      const CUT_GUIDE_LABELS = {
+        cornerMarks: "바깥 모서리 재단 마크",
+        lightGray: "35% 연회색 실선",
+        dashed: "35% 연회색 점선",
+        none: "재단선 없음"
+      };
+      try {
+        const savedCut = localStorage.getItem("ur_cut_guide_style_v1");
+        if (savedCut && CUT_GUIDE_LABELS[savedCut]) cutGuideSel.value = savedCut;
+      } catch (e) {}
       const panel = document.getElementById("makerPanel");
       const singleStage = document.getElementById("singleStage");
       const singleCanvas = document.getElementById("singleCanvas");
@@ -415,18 +437,71 @@
         shCtx.fillStyle = "#ffffff";
         shCtx.fillRect(0, 0, 1800, 1200);
 
+        const cutStyle = (cutGuideSel && CUT_GUIDE_LABELS[cutGuideSel.value]) ? cutGuideSel.value : "cornerMarks";
         for (let row = 0; row < 2; row++) {
           for (let col = 0; col < 4; col++) {
             const x = spec.marginX + col * (spec.w + spec.gapX);
             const y = spec.marginY + row * (spec.h + spec.gapY);
             shCtx.drawImage(singleCanvas, x, y, spec.w, spec.h);
-            shCtx.save();
-            shCtx.strokeStyle = "#cbd5e1";
-            shCtx.lineWidth = 1;
-            shCtx.setLineDash([8, 6]);
-            shCtx.strokeRect(x - 0.5, y - 0.5, spec.w + 1, spec.h + 1);
-            shCtx.restore();
+            if (cutStyle === "lightGray" || cutStyle === "dashed") {
+              shCtx.save();
+              shCtx.strokeStyle = "rgba(0, 0, 0, 0.35)";
+              shCtx.lineWidth = 1.2;
+              shCtx.setLineDash(cutStyle === "dashed" ? [8, 6] : []);
+              shCtx.strokeRect(x - 0.5, y - 0.5, spec.w + 1, spec.h + 1);
+              shCtx.restore();
+            }
           }
+        }
+        if (cutStyle === "cornerMarks") {
+          const gridLeft = spec.marginX;
+          const gridRight = spec.marginX + 4 * spec.w + 3 * spec.gapX;
+          const gridTop = spec.marginY;
+          const gridBottom = spec.marginY + 2 * spec.h + spec.gapY;
+          const gapOut = 6;
+          const tickLen = 22;
+          shCtx.save();
+          shCtx.strokeStyle = "rgba(0, 0, 0, 0.38)";
+          shCtx.lineWidth = 1.5;
+          shCtx.setLineDash([]);
+          shCtx.beginPath();
+          for (let col = 0; col < 4; col++) {
+            const lx = spec.marginX + col * (spec.w + spec.gapX);
+            const rx = lx + spec.w;
+            shCtx.moveTo(lx, Math.max(4, gridTop - gapOut - tickLen));
+            shCtx.lineTo(lx, gridTop - gapOut);
+            shCtx.moveTo(rx, Math.max(4, gridTop - gapOut - tickLen));
+            shCtx.lineTo(rx, gridTop - gapOut);
+            shCtx.moveTo(lx, gridBottom + gapOut);
+            shCtx.lineTo(lx, Math.min(1196, gridBottom + gapOut + tickLen));
+            shCtx.moveTo(rx, gridBottom + gapOut);
+            shCtx.lineTo(rx, Math.min(1196, gridBottom + gapOut + tickLen));
+          }
+          for (let row = 0; row < 2; row++) {
+            const ty = spec.marginY + row * (spec.h + spec.gapY);
+            const by = ty + spec.h;
+            shCtx.moveTo(Math.max(4, gridLeft - gapOut - tickLen), ty);
+            shCtx.lineTo(gridLeft - gapOut, ty);
+            shCtx.moveTo(Math.max(4, gridLeft - gapOut - tickLen), by);
+            shCtx.lineTo(gridLeft - gapOut, by);
+            shCtx.moveTo(gridRight + gapOut, ty);
+            shCtx.lineTo(Math.min(1796, gridRight + gapOut + tickLen), ty);
+            shCtx.moveTo(gridRight + gapOut, by);
+            shCtx.lineTo(Math.min(1796, gridRight + gapOut + tickLen), by);
+          }
+          // Subtle center ticks inside white gutters (always >= 5px away from photo edges)
+          if (spec.gapX >= 16) {
+            const midGy = spec.marginY + spec.h + spec.gapY / 2;
+            for (let col = 0; col < 3; col++) {
+              const midGx = spec.marginX + col * (spec.w + spec.gapX) + spec.w + spec.gapX / 2;
+              shCtx.moveTo(midGx - 3, midGy);
+              shCtx.lineTo(midGx + 3, midGy);
+              shCtx.moveTo(midGx, midGy - 3);
+              shCtx.lineTo(midGx, midGy + 3);
+            }
+          }
+          shCtx.stroke();
+          shCtx.restore();
         }
 
         shCtx.fillStyle = "#64748b";
@@ -471,8 +546,11 @@
         img.src = loadedObjectUrl;
       });
 
-      [fmtSel, zoomRange, offsetYRange, offsetXRange].forEach((el) => {
+      [fmtSel, cutGuideSel, zoomRange, offsetYRange, offsetXRange].forEach((el) => {
         el.addEventListener("input", () => {
+          if (el === cutGuideSel) {
+            try { localStorage.setItem("ur_cut_guide_style_v1", cutGuideSel.value); } catch (e) {}
+          }
           updateSliderLabels();
           renderCanvases();
         });
@@ -489,14 +567,15 @@
       dlSheetBtn.addEventListener("click", async () => {
         if (!loadedImg) return;
         const fmt = fmtSel.value;
+        const cutStyle = (cutGuideSel && CUT_GUIDE_LABELS[cutGuideSel.value]) ? cutGuideSel.value : "cornerMarks";
         const blob = await canvasToBlob(sheetCanvas, 0.95);
         if (!blob) return;
         triggerDownload(blob, "uploadready_4x6_8up_" + fmt + ".jpg");
         const kb = (blob.size / 1024).toFixed(1);
-        statusEl.textContent = "✅ 방금 생성 완료 · 4×6 8칸 시트 저장됨 (1800×1200px, " + kb + " KB). 편의점·다이소 포토키오스크에서 '실제 크기(테두리 있음)'로 출력하세요.";
+        statusEl.textContent = "✅ 방금 생성 완료 · 4×6 8칸 시트 저장됨 (1800×1200px, " + kb + " KB · 재단선: " + CUT_GUIDE_LABELS[cutStyle] + "). 편의점·다이소 포토키오스크에서 '실제 크기(테두리 있음)'로 출력하세요.";
         statusEl.classList.add("visible");
         counterEl.textContent = "방금 생성 완료 · 1800×1200px";
-        window.uploadreadyTrack("download_4x6_sheet", { format: fmt, kb: Number(kb) });
+        window.uploadreadyTrack("download_4x6_sheet", { format: fmt, cut_guide: cutStyle, kb: Number(kb) });
       });
 
       dlSingleBtn.addEventListener("click", async () => {
