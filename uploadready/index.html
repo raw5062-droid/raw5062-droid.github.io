@@ -675,6 +675,35 @@
     }
     inp.addEventListener("change", e => { currentFile = e.target.files[0] || null; evaluate(); });
     sel.addEventListener("change", evaluate);
+    (function wireUploadReadyPlayTracking() {
+      const qs = new URLSearchParams(window.location.search || "");
+      const inSrc = qs.get("utm_source") || "";
+      const inMed = qs.get("utm_medium") || "";
+      const inCon = qs.get("utm_content") || "";
+      document.querySelectorAll('a[href*="play.google.com"]').forEach((a, idx) => {
+        if (inSrc && a.href.includes("play.google.com/store/apps/details")) {
+          try {
+            const u = new URL(a.href);
+            const ref = new URLSearchParams(u.searchParams.get("referrer") || "");
+            ref.set("utm_source", inSrc);
+            if (inMed) ref.set("utm_medium", inMed);
+            if (inCon) ref.set("utm_content", inCon);
+            u.searchParams.set("referrer", ref.toString());
+            a.href = u.toString();
+          } catch (e) {}
+        }
+        a.addEventListener("click", () => {
+          const loc = a.id || (a.closest("header") ? "header" : (a.closest(".cta-banner") ? ("cta_banner_" + idx) : ("link_" + idx)));
+          window.uploadreadyTrack("play_store_click", {
+            app_id: "com.uploadready.app",
+            cta_location: loc,
+            utm_source: inSrc || "(direct)",
+            utm_medium: inMed || "(none)",
+            utm_content: inCon
+          });
+        });
+      });
+    })();
   </script>
 </body>
 </html>
