@@ -148,7 +148,7 @@
   <header>
     <a class="brand" href="/">← Fortune Atelier 도구 허브</a>
     <nav>
-      <a href="https://play.google.com/store/apps/details?id=com.codex.paycheck">Google Play 앱 설치</a>
+      <a href="https://play.google.com/store/apps/details?id=com.codex.paycheck&referrer=utm_source%3Dweb_seo%26utm_medium%3Dpaycheck_web%26utm_campaign%3Dpaycheck_funnel">Google Play 앱 설치</a>
       <a href="/privacy/paycheck/">개인정보처리방침</a>
       <a href="/app-ads.txt">app-ads.txt</a>
     </nav>
@@ -160,7 +160,7 @@
       <h1>3초 시급·주휴수당·실수령액 무료 계산기</h1>
       <p style="color:var(--muted); margin:0 0 16px;">주 15시간 이상 주휴수당, 5인 이상/미만 사업장 야간·연장 가산수당, 3.3%·4대보험 공제 후 예상 월 실수령액을 바로 확인하세요.</p>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.codex.paycheck">Google Play에서 월급체크 무료 다운로드</a>
+        <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.codex.paycheck&referrer=utm_source%3Dweb_seo%26utm_medium%3Dpaycheck_web%26utm_campaign%3Dpaycheck_funnel">Google Play에서 월급체크 무료 다운로드</a>
         <a class="btn" href="/privacy/paycheck/">개인정보처리방침</a>
       </div>
     </section>
@@ -234,7 +234,7 @@
           <strong style="font-size:18px;">이번 달 받은 PDF·사진 급여명세서, 제대로 들어왔는지 의심되나요?</strong>
           <p style="margin:4px 0 0; opacity:0.92; font-size:14px;">월급체크 v2.1 앱에서 PDF·사진 명세서 스캔으로 주휴·야간 누락 차액을 적발하고, 어제 근무 1탭 복제(홈·위젯·알림)·월급날 D-Day 홈 위젯·정산 문의 카톡 문구·증빙 PDF까지 바로 써보세요.</p>
         </div>
-        <a class="btn gold" href="https://play.google.com/store/apps/details?id=com.codex.paycheck">앱에서 명세서 무료 스캔하기 →</a>
+        <a class="btn gold" href="https://play.google.com/store/apps/details?id=com.codex.paycheck&referrer=utm_source%3Dweb_seo%26utm_medium%3Dpaycheck_web%26utm_campaign%3Dpaycheck_funnel">앱에서 명세서 무료 스캔하기 →</a>
       </div>
     </section>
 
@@ -333,6 +333,24 @@
         window.__trackEvent("paycheck_calculate", { trigger: "input_change" });
       }
     }));
+    (function propagatePlayReferrer() {
+      const qs = new URLSearchParams(window.location.search || "");
+      const inSrc = qs.get("utm_source");
+      if (!inSrc) return;
+      const inMed = qs.get("utm_medium");
+      const inCon = qs.get("utm_content");
+      document.querySelectorAll('a[href*="play.google.com/store/apps/details"]').forEach((a) => {
+        try {
+          const u = new URL(a.href);
+          const ref = new URLSearchParams(u.searchParams.get("referrer") || "");
+          ref.set("utm_source", inSrc);
+          if (inMed) ref.set("utm_medium", inMed);
+          if (inCon) ref.set("utm_content", inCon);
+          u.searchParams.set("referrer", ref.toString());
+          a.href = u.toString();
+        } catch (e) {}
+      });
+    })();
     document.querySelectorAll('a[href*="play.google.com"]').forEach((a, idx) => {
       a.addEventListener("click", () => {
         if (window.__trackEvent) {
